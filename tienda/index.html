@@ -113,6 +113,9 @@ header { position: relative; padding: 18px 0 26px;
 .b-info { flex: none; width: 34px; height: 34px; border: 0; border-radius: 4px; background: var(--blue); color: #fff; font-weight: 900; font-family: Georgia, serif; font-size: 16px; cursor: pointer; }
 .b-comprar { flex: 1; height: 34px; border: 0; border-radius: 4px; background: var(--green); color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; box-shadow: inset 0 -3px 0 var(--green2); }
 .b-info:hover, .b-comprar:hover { filter: brightness(1.1); }
+.monto { display: flex; align-items: center; gap: 6px; margin-top: 10px; background: #0e0d11; border: 1px solid var(--line); border-radius: 4px; padding: 0 10px; width: 100%; }
+.monto span { color: var(--gold); font-weight: 800; }
+.monto input { flex: 1; min-width: 0; background: none; border: 0; color: var(--fg); font: 700 15px "Montserrat", sans-serif; padding: 8px 0; outline: none; }
 .b-pronto, .b-pronto:hover { background: #3a3842; box-shadow: inset 0 -3px 0 #2a2830; color: var(--muted); cursor: not-allowed; filter: none; }
 
 footer { border-top: 1px solid var(--line); padding: 22px 0 34px; color: var(--dim); font-size: 12px; text-align: center; }
@@ -239,6 +242,8 @@ const DIB = {
   escudo: ["................",".##############.",".#aaaaaaaaaaaa#.",".#abbbbbbbbbbd#.",".#abccbbbbbbbd#.",".#abcbbbbbbbbd#.",".#abbbbbbbbbbd#.",".#abbbbbbbbbbd#.",".#abbbbbbbbbbd#.","..#abbbbbbbbd#..","..#abbbbbbbbd#..","...#abbbbbbd#...","....#abbbbd#....",".....#abbd#.....","......####......","................"],
   corona: ["................","................",".#....#..#....#.","#c#..#c##c#..#c#","#b#..#bbbb#..#b#","#bb##bbbbbb##bb#","#bbbbbbbbbbbbbb#","#bbbbbbbbbbbbbb#","#abbbbbbbbbbbbd#","#ae#bbbefbbb#ed#","#aaaaaaaaaaaaaa#","#dddddddddddddd#",".##############.","................","................","................"],
   llave: ["................","................","..####..........",".#aaab#.........","#ab..bd#........","#a....d#########","#a....bbbbbbbbbd","#ab..bd#####b#d#",".#bbbd#....#b#d#","..####.....###.#","................","................","................","................","................","................"],
+  candado: ["................","....######......","...#dddddd#.....","..#d#....#d#....","..#d#....#d#....","..#d#....#d#....",".############...",".#aaaaaaaaaa#...",".#abbbbbbbbd#...",".#abbb##bbbd#...",".#abbb##bbbd#...",".#abbbb#bbbd#...",".#abbbbbbbbd#...",".#dddddddddd#...",".############...","................"].map(r=>"  "+r.slice(0,14)),
+  esmeralda: ["................",".....######.....","....#cccaab#....","...#ccabbbbd#...","..#cabbbbbbbd#..",".#cabbbbbbbbbd#.",".#abbbbbbbbbbd#.",".#abbbbbbbbbdd#.",".#abbbbbbbbbdd#.","..#bbbbbbbbdd#..","...#bbbbbbdd#...","....#bbbbdd#....",".....#bddd#.....","......####......","................","................"],
   peto: ["................","..###......###..",".#aab#....#baa#.","#aabbb####bbbaa#","#abbbbbbbbbbbba#","#abbbbbbbbbbbbd#",".##bbbbbbbbbb##.","..#bbbbccbbbb#..","..#bbbbbbbbbb#..","..#bbbbbbbbbb#..","..#bbbbbbbbbb#..","..#dbbbbbbbbd#..","..############..","................","................","................"],
 };
 function pix(forma, c) {
@@ -269,6 +274,12 @@ const CATS = [
     { id: 7849701, n: "Kit Tier 16", p: 14, f: "peto", c: C("#d9475f", "#ff9aab", "#8e2235"), v: ["Casco, peto, pantalones y botas Tier 16", "Espada, hacha y pico Tier 16"] },
     { id: 7849703, n: "Kit Tier 17", p: 22, f: "peto", c: C("#e9952f", "#ffcb8a", "#9a5a12"), v: ["Casco, peto, pantalones y botas Tier 17", "Espada, hacha y pico Tier 17"] },
   ]},
+  { id: "unban", nombre: "Unban", txt: "¿Te banearon? Con el unban se quita tu baneo y puedes volver a jugar.", items: [
+    { id: 7850009, n: "Unban", p: 10, f: "candado", c: C("#d9474b", "#ff9a8f", "#8e1f22"), v: ["Quita tu baneo (normal o temporal)", "Se aplica solo en unos segundos", "No sirve para baneos por estafa, contracargos o por dañar el servidor", "Si te vuelven a banear, hay que comprarlo otra vez"] },
+  ]},
+  { id: "aporte", nombre: "Aporte", txt: "Apoya al servidor con lo que quieras, desde <b>$3</b> hasta <b>$50</b>. Todo se usa para mantener y mejorar DomiMC.", items: [
+    { id: 7850011, n: "Aporte libre", p: 1, libre: true, f: "esmeralda", c: C("#2fbf6a", "#8ff0b4", "#16713b"), v: ["Tú eliges cuánto aportar: de $3 a $50", "Ayuda a pagar el servidor", "¡Gracias por apoyar a DomiMC!"] },
+  ]},
 ];
 for (const cat of CATS) for (const it of cat.items) it.img = pix(it.f, it.c);
 
@@ -280,6 +291,10 @@ const cabeza = (n, t) => `https://mc-heads.net/avatar/${encodeURIComponent(n.rep
 
 /* ---------- vistas ---------- */
 function tarjeta(it) {
+  if (it.libre) return `<div class="prod"><img class="ico" src="${it.img}" alt=""><h3>${esc(it.n)}</h3>
+    <div class="precio">$3 – $50 <small>USD</small></div>
+    <div class="monto"><span>$</span><input type="number" min="3" max="50" step="1" value="5" id="monto-${it.id}" aria-label="Monto del aporte"></div>
+    <div class="botones"><button class="b-info" data-info="${it.id}" title="Ver qué incluye">i</button>${PRONTO ? `<button class="b-comprar b-pronto" disabled>Muy pronto</button>` : `<button class="b-comprar" data-comprar="${it.id}">Aportar</button>`}</div></div>`;
   return `<div class="prod"><img class="ico" src="${it.img}" alt=""><h3>${esc(it.n)}</h3>
     <div class="precio">${precio(it.p)} <small>USD</small></div>
     <div class="botones"><button class="b-info" data-info="${it.id}" title="Ver qué incluye">i</button>${PRONTO ? `<button class="b-comprar b-pronto" disabled>Muy pronto</button>` : `<button class="b-comprar" data-comprar="${it.id}">+ Comprar</button>`}</div></div>`;
@@ -367,7 +382,16 @@ addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
 document.addEventListener("click", e => {
   const i = e.target.closest("[data-info]"), c = e.target.closest("[data-comprar]");
   if (i) verInfo(todos().find(x => x.id === +i.dataset.info));
-  if (c) abrirCompra(todos().find(x => x.id === +c.dataset.comprar));
+  if (c) {
+    const it = todos().find(x => x.id === +c.dataset.comprar);
+    if (it.libre) {
+      const campo = document.getElementById("monto-" + it.id);
+      const m = Math.round(+(campo ? campo.value : 5));
+      if (!(m >= 3 && m <= 50)) { if (campo) { campo.focus(); campo.style.color = "var(--red)"; } return; }
+      it.cant = m;
+    }
+    abrirCompra(it);
+  }
 });
 
 function cabecera(it, sub) {
@@ -376,12 +400,12 @@ function cabecera(it, sub) {
   $("#v-precio").textContent = sub;
 }
 function verInfo(it) {
-  cabecera(it, precio(it.p) + " USD");
+  cabecera(it, it.libre ? "$3 – $50 USD" : precio(it.p) + " USD");
   $("#v-cuerpo").innerHTML = `<b>Incluye:</b><ul>${it.v.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` + (PRONTO ? `<button class="b-comprar b-pronto" disabled>Muy pronto</button>` : `<button class="b-comprar" data-comprar="${it.id}">+ Comprar</button>`);
   abrir();
 }
 function abrirCompra(it) {
-  cabecera(it, it ? precio(it.p) + " USD" : "Se guarda en este navegador");
+  cabecera(it, it ? precio(it.p * (it.libre ? it.cant : 1)) + " USD" : "Se guarda en este navegador");
   $("#v-cuerpo").innerHTML = `
     <label for="u">Nombre de Minecraft</label>
     <input id="u" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Steve" value="${esc(usuario)}">
@@ -409,7 +433,7 @@ async function guardarYPagar(it) {
       body: JSON.stringify({ username: (bedrock ? "." : "") + u, complete_url: aqui + "#gracias", cancel_url: aqui + "#" + (CATS.find(c => c.items.includes(it))?.id || ""), complete_auto_redirect: true }) });
     const cesta = (await r.json()).data;
     if (!cesta?.ident) throw 0;
-    const r2 = await fetch(`${API}/baskets/${cesta.ident}/packages`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ package_id: it.id, quantity: 1 }) });
+    const r2 = await fetch(`${API}/baskets/${cesta.ident}/packages`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ package_id: it.id, quantity: it.libre ? it.cant : 1 }) });
     const link = (await r2.json()).data?.links?.checkout || cesta.links?.checkout;
     if (!link) throw 0;
     location.href = link;
