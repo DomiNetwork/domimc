@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tienda DomiMC</title>
+<meta name="description" content="Tienda oficial de DomiMC: rangos, llaves y kits para la modalidad DomiPvP. Entra con domimc.xyz">
+<meta property="og:title" content="Tienda DomiMC">
+<meta property="og:description" content="Rangos, llaves y kits para DomiPvP. Se entregan solos en el servidor.">
+<meta property="og:image" content="img/logo.png">
+<meta name="theme-color" content="#070d24">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600&display=swap">
+<style>
+/* Tienda de DomiMC: noche azul con brillos cian (los del logo del dragón) y precios dorados. */
+:root {
+  --bg: #070d24; --bg2: #0b1536; --card: #101c45; --card2: #142456; --line: #233a7a;
+  --fg: #eef5ff; --muted: #9fb3df; --cyan: #3fdcff; --blue: #2f6bff; --gold: #ffc53d; --gold2: #ff9f1a;
+  --ok: #4ade80; --off: #f87171;
+  --f-title: "Bangers", "Arial Black", sans-serif; --f-body: "Inter", system-ui, sans-serif; --f-mono: "JetBrains Mono", monospace;
+  --r: 18px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 var(--f-body); overflow-x: hidden; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(900px 500px at 15% -10%, #1b3fae55, transparent 60%), radial-gradient(800px 600px at 110% 10%, #00b7ff22, transparent 60%),
+              radial-gradient(700px 500px at 50% 120%, #6a2bff22, transparent 60%), linear-gradient(#070d24, #050a1c); }
+body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .35;
+  background-image: linear-gradient(#ffffff08 1px, transparent 1px), linear-gradient(90deg, #ffffff08 1px, transparent 1px); background-size: 42px 42px;
+  mask-image: linear-gradient(#000, transparent 70%); }
+a { color: var(--cyan); }
+img { max-width: 100%; display: block; }
+.in { max-width: 1120px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left)); }
+h1, h2, h3 { margin: 0; line-height: 1.05; font-weight: 400; font-family: var(--f-title); letter-spacing: .03em; }
+p { margin: 0; }
+
+/* barra de arriba */
+nav { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(12px); background: #070d24cc; border-bottom: 1px solid #ffffff12; }
+nav .in { display: flex; align-items: center; gap: 18px; height: 64px; }
+.volver { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); text-decoration: none; font-weight: 700; font-size: 15px; padding: 7px 12px; border-radius: 10px; border: 1px solid #ffffff1f; }
+.volver:hover { color: var(--fg); background: #ffffff0d; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg); font: 400 26px var(--f-title); letter-spacing: .05em; }
+.brand img { width: 40px; height: 40px; filter: drop-shadow(0 0 8px #ffc53d66); }
+.menu { display: flex; gap: 6px; margin-left: auto; }
+.menu a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 12px; border-radius: 10px; }
+.menu a:hover { color: var(--fg); background: #ffffff0d; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; cursor: pointer; text-decoration: none; font: 700 15px var(--f-body); border-radius: 12px; padding: 12px 18px; transition: transform .15s, filter .15s, box-shadow .15s; }
+.btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.btn-gold { background: linear-gradient(180deg, var(--gold), var(--gold2)); color: #2a1600; box-shadow: 0 6px 22px #ff9f1a44, inset 0 -3px 0 #0003; }
+.btn-blue { background: linear-gradient(180deg, #4a86ff, #1f4fd8); color: #fff; box-shadow: 0 6px 22px #2f6bff55, inset 0 -3px 0 #0003; }
+.btn-line { background: #ffffff0d; color: var(--fg); border: 1px solid #ffffff22; }
+.btn-discord { background: #5865F2; color: #fff; box-shadow: 0 6px 22px #5865f244; }
+
+/* portada */
+.hero { padding: 56px 0 30px; }
+.hero .in.top { display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; align-items: center; }
+.tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 99px; background: #3fdcff14; border: 1px solid #3fdcff40; color: var(--cyan); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.hero h1 { font-size: clamp(3.2rem, 9vw, 6.2rem); margin-top: 14px; filter: drop-shadow(0 4px 0 #0b1a52) drop-shadow(0 0 22px #3fdcff55); }
+.hero h1 span { background: linear-gradient(180deg, #fff 30%, #8fd3ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero .lead { color: var(--muted); font-size: 18px; max-width: 44ch; margin-top: 12px; }
+.acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.ip { display: inline-flex; align-items: center; gap: 10px; font-family: var(--f-mono); font-size: 17px; background: #0b1536; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; cursor: pointer; }
+.ip small { font-family: var(--f-body); color: var(--muted); font-size: 13px; }
+.estado { display: flex; align-items: center; gap: 8px; margin-top: 14px; color: var(--muted); font-size: 15px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: #64748b; box-shadow: 0 0 0 4px #64748b22; }
+.dot.on { background: var(--ok); box-shadow: 0 0 0 4px #4ade8033, 0 0 12px #4ade80; }
+.logo-grande { justify-self: center; width: min(520px, 100%); animation: flotar 6s ease-in-out infinite; filter: drop-shadow(0 20px 40px #000a) drop-shadow(0 0 30px #2f6bff55); }
+@keyframes flotar { 50% { transform: translateY(-12px); } }
+
+/* ventajas */
+.ventajas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 26px auto 10px; }
+.ventaja { background: linear-gradient(180deg, #ffffff0a, #ffffff04); border: 1px solid #ffffff12; border-radius: var(--r); padding: 16px; display: flex; gap: 12px; align-items: flex-start; }
+.ventaja b { display: block; font-size: 15px; }
+.ventaja span { color: var(--muted); font-size: 14px; }
+.ico { flex: none; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: #3fdcff1a; color: var(--cyan); font-size: 19px; }
+
+/* secciones */
+section.cat { padding: 46px 0 10px; scroll-margin-top: 80px; }
+.cat-head { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
+.cat-head img { width: 86px; height: 86px; border-radius: 18px; border: 2px solid #ffffff1a; box-shadow: 0 8px 24px #0007; }
+.cat-head h2 { font-size: clamp(2.2rem, 6vw, 3.2rem); text-shadow: 0 3px 0 #0b1a52; }
+.cat-head p { color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+
+.card { position: relative; background: linear-gradient(180deg, var(--card2), var(--card)); border: 1px solid #ffffff14; border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column;
+  transition: transform .2s, box-shadow .2s, border-color .2s; }
+.card:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--c) 70%, transparent); box-shadow: 0 18px 40px #0008, 0 0 0 1px var(--c), 0 0 34px color-mix(in srgb, var(--c) 35%, transparent); }
+.card .foto { aspect-ratio: 1; background: #050a1c; overflow: hidden; }
+.card .foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+.card:hover .foto img { transform: scale(1.06); }
+.card .cuerpo { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.card h3 { font-size: 30px; color: var(--c); text-shadow: 0 2px 0 #0006; }
+.card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+.card li { display: flex; gap: 8px; }
+.card li::before { content: "✔"; color: var(--c); font-weight: 800; }
+.precio { display: flex; align-items: baseline; gap: 6px; margin-top: auto; }
+.precio b { font: 400 40px var(--f-title); color: var(--gold); letter-spacing: .02em; text-shadow: 0 2px 0 #6b3d00; }
+.precio small { color: var(--muted); font-weight: 600; }
+.card .btn { width: 100%; }
+.cinta { position: absolute; top: 12px; left: -34px; transform: rotate(-35deg); background: linear-gradient(180deg, var(--gold), var(--gold2)); color: #2a1600; font: 800 12px var(--f-body); letter-spacing: .08em; padding: 5px 40px; box-shadow: 0 4px 12px #0006; z-index: 2; }
+
+/* como comprar */
+.pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.paso { background: #0b1536; border: 1px solid var(--line); border-radius: var(--r); padding: 20px; }
+.paso .n { font: 400 44px var(--f-title); color: var(--cyan); line-height: 1; text-shadow: 0 0 18px #3fdcff66; }
+.paso b { display: block; margin-top: 6px; font-size: 17px; }
+.paso p { color: var(--muted); font-size: 15px; margin-top: 4px; }
+details { background: #0b1536; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-top: 10px; }
+summary { cursor: pointer; font-weight: 700; }
+details p { color: var(--muted); margin-top: 8px; }
+
+footer { margin-top: 60px; border-top: 1px solid #ffffff12; padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+footer .in { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+
+/* ventana de compra */
+.velo { position: fixed; inset: 0; z-index: 50; background: #02061acc; backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; }
+.velo.on { display: flex; }
+.modal { width: min(460px, 100%); background: linear-gradient(180deg, #13245a, #0c1740); border: 1px solid #3fdcff40; border-radius: 22px; box-shadow: 0 30px 80px #000c, 0 0 40px #2f6bff33; overflow: hidden; }
+.modal .top { display: flex; gap: 14px; align-items: center; padding: 18px; border-bottom: 1px solid #ffffff12; }
+.modal .top img { width: 72px; height: 72px; border-radius: 14px; }
+.modal .top h3 { font-size: 32px; }
+.modal .top .p { color: var(--gold); font: 400 26px var(--f-title); }
+.modal .cont { padding: 18px; display: grid; gap: 12px; }
+.modal label { font-weight: 700; font-size: 14px; }
+.modal input[type=text] { width: 100%; font: 600 17px var(--f-mono); color: var(--fg); background: #070d24; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; outline: none; }
+.modal input[type=text]:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px #3fdcff33; }
+.plataforma { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.plataforma button { font: 700 14px var(--f-body); padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: #070d24; color: var(--muted); cursor: pointer; }
+.plataforma button.on { border-color: var(--cyan); color: var(--fg); background: #3fdcff14; }
+.nota { color: var(--muted); font-size: 13px; }
+.error { color: var(--off); font-size: 14px; min-height: 1em; }
+.cerrar { margin-left: auto; align-self: flex-start; background: none; border: 0; color: var(--muted); font-size: 26px; cursor: pointer; line-height: 1; }
+
+@media (max-width: 860px) {
+  .hero .in.top { grid-template-columns: 1fr; text-align: center; }
+  .hero .lead { margin-inline: auto; }
+  .acciones, .estado { justify-content: center; }
+  .logo-grande { order: -1; width: min(420px, 95%); }
+  .ventajas { grid-template-columns: 1fr 1fr; }
+  .pasos { grid-template-columns: 1fr; }
+  .menu a:not(.btn) { display: none; }
+  .volver span { display: none; }
+}
+@media (max-width: 480px) { .ventaja { padding: 12px; } .ventaja .ico { width: 32px; height: 32px; font-size: 16px; } .grid { grid-template-columns: 1fr 1fr; gap: 12px; } .card h3 { font-size: 24px; } .precio b { font-size: 32px; } .card ul { display: none; } }
+@media (prefers-reduced-motion: reduce) { .logo-grande { animation: none; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="in">
+    <a class="volver" href="https://domimc.xyz" title="Volver a domimc.xyz">←<span> Volver</span></a>
+    <a class="brand" href="#"><img src="img/favicon.png" alt="">DOMIMC</a>
+    <div class="menu">
+      <a href="#rangos">Rangos</a><a href="#llaves">Llaves</a><a href="#kits">Kits</a><a href="#ayuda">Ayuda</a>
+      <a class="btn btn-discord" href="https://discord.gg/9CbNtsRUb7" target="_blank" rel="noopener">Discord</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="in top">
+    <div>
+      <span class="tag">⚡ Tienda oficial</span>
+      <h1><span>Domina el server</span></h1>
+      <p class="lead">Rangos para siempre, llaves de crates y kits de tier para <b>DomiPvP</b>. Todo llega solo al servidor en segundos, aunque estés desconectado.</p>
+      <div class="acciones">
+        <a class="btn btn-gold" href="#rangos">Ver rangos</a>
+        <span class="ip" id="ip" title="Copiar IP">domimc.xyz <small id="ipmsg">click para copiar</small></span>
+      </div>
+      <div class="estado"><span class="dot" id="dot"></span><span id="estado">Viendo si el server está prendido…</span></div>
+    </div>
+    <img class="logo-grande" src="img/logo.png" alt="Logo de DomiMC">
+  </div>
+  <div class="in">
+    <div class="ventajas">
+      <div class="ventaja"><div class="ico">⚡</div><div><b>Entrega al instante</b><span>Te llega solo al server.</span></div></div>
+      <div class="ventaja"><div class="ico">🔒</div><div><b>Pago seguro</b><span>Lo procesa Tebex.</span></div></div>
+      <div class="ventaja"><div class="ico">♾️</div><div><b>Rangos para siempre</b><span>Pagas una vez.</span></div></div>
+      <div class="ventaja"><div class="ico">🎮</div><div><b>Java y Bedrock</b><span>Funciona en los dos.</span></div></div>
+    </div>
+  </div>
+</header>
+
+<main class="in" id="tienda"></main>
+
+<section class="cat in" id="ayuda">
+  <div class="cat-head"><img src="img/icono.png" alt=""><div><h2>Cómo comprar</h2><p>Tres pasos y listo.</p></div></div>
+  <div class="pasos">
+    <div class="paso"><div class="n">1</div><b>Elige lo que quieres</b><p>Toca <b>Comprar</b> en el rango, llave o kit.</p></div>
+    <div class="paso"><div class="n">2</div><b>Escribe tu nombre</b><p>Tu nombre de Minecraft exacto. Si juegas en Bedrock, marca <b>Bedrock</b>.</p></div>
+    <div class="paso"><div class="n">3</div><b>Paga y juega</b><p>Pagas en Tebex y lo recibes en el server en unos segundos.</p></div>
+  </div>
+  <details><summary>¿Y si compro estando desconectado?</summary><p>No pasa nada: los rangos se ponen solos y las llaves y kits te esperan guardados. Te llegan cuando entras a FullPvP.</p></details>
+  <details><summary>¿Los rangos son para siempre?</summary><p>Sí. Pagas una sola vez y el rango es tuyo para siempre.</p></details>
+  <details><summary>Me equivoqué de nombre o no me llegó</summary><p>Abre un ticket en nuestro <a href="https://discord.gg/9CbNtsRUb7" target="_blank" rel="noopener">Discord</a> con tu nombre y el comprobante de pago.</p></details>
+</section>
+
+<footer>
+  <div class="in">
+    <span>© DomiMC · No estamos afiliados con Mojang ni Microsoft.</span>
+    <span><a href="https://domimc.xyz">domimc.xyz</a> · <a href="https://discord.gg/9CbNtsRUb7" target="_blank" rel="noopener">Discord</a></span>
+  </div>
+</footer>
+
+<div class="velo" id="velo">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-nombre">
+    <div class="top"><img id="m-img" alt=""><div><h3 id="m-nombre"></h3><div class="p" id="m-precio"></div></div><button class="cerrar" id="cerrar" aria-label="Cerrar">×</button></div>
+    <div class="cont">
+      <label for="usuario">Tu nombre de Minecraft</label>
+      <input type="text" id="usuario" maxlength="17" autocomplete="off" spellcheck="false" placeholder="Ejemplo: Steve">
+      <div class="plataforma"><button type="button" id="p-java" class="on">Java</button><button type="button" id="p-bedrock">Bedrock</button></div>
+      <p class="nota" id="m-nota">Escríbelo igual que en el juego, con mayúsculas y minúsculas.</p>
+      <p class="error" id="m-error"></p>
+      <button class="btn btn-gold" id="pagar">Ir a pagar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Token público de la tienda (Tebex → Integrations → API Keys → "Public Token"). Es público, no es secreto.
+const TOKEN = "";
+const API = "https://headless.tebex.io/api";
+
+const CATS = [
+  { id: "rangos", titulo: "Rangos", sub: "Para siempre. Cada uno trae su kit diario, mochilas y prefijo.", img: "img/categoria-rangos.webp", items: [
+    { id: 7831823, n: "VIP", p: 2.50, img: "vip", c: "#3ebe66", v: ["Prefijo VIP", "Kit diario Tier 4 + $2.000", "4 mochilas (/pv)"] },
+    { id: 7831826, n: "VIP+", p: 5.00, img: "vipplus", c: "#28c4e2", v: ["Prefijo VIP+", "Kit diario Tier 6 + $5.000", "5 mochilas (/pv)"] },
+    { id: 7839767, n: "Chamán", p: 8.00, img: "chaman", c: "#2ecc71", v: ["Prefijo Chamán", "Kit diario Tier 8 + $10.000", "6 mochilas (/pv)"] },
+    { id: 7839769, n: "Cazador", p: 12.00, img: "cazador", c: "#f08c28", v: ["Prefijo Cazador", "Kit diario Tier 9 + $12.500", "7 mochilas (/pv)", "Acceso a la Mina OP"] },
+    { id: 7839771, n: "Sombra", p: 15.00, img: "sombra", c: "#9a72f0", v: ["Prefijo Sombra", "Kit diario Tier 10 + $15.000", "9 mochilas (/pv)", "Acceso a la Mina OP"] },
+    { id: 7831832, n: "Domi", p: 18.00, img: "domi", c: "#d654e8", v: ["Prefijo Domi", "Kit diario Tier 12 + $25.000", "14 mochilas (/pv)", "Acceso a la Mina OP"] },
+    { id: 7831834, n: "Domi+", p: 25.00, img: "domiplus", c: "#fab628", top: "EL MEJOR", v: ["Prefijo Domi+", "Kit diario Tier 13 + $40.000", "25 mochilas (/pv)", "Acceso a la Mina OP"] },
+  ]},
+  { id: "llaves", titulo: "Llaves", sub: "Ábrelas en las crates del spawn de FullPvP.", img: "img/categoria-llaves.webp", items: [
+    { id: 7839775, n: "Llave OP", p: 2.00, img: "llave_op", c: "#f5d228", v: ["Equipo Tier 12 a 15", "Cheques de hasta $400.000"] },
+    { id: 7849697, n: "Llave Mega", p: 6.00, img: "llave_mega", c: "#b04dff", top: "NUEVA", v: ["Equipo Tier 16 a 18", "Cheques de hasta $2.500.000", "Chance de rango Domi+"] },
+    { id: 7839780, n: "Todo o Nada", p: 15.00, img: "llave_ton", c: "#eb3232", v: ["Un premio enorme… o nada", "Solo para valientes"] },
+  ]},
+  { id: "kits", titulo: "Kits", sub: "Armadura, espada, hacha y pico del tier que elijas.", img: "img/categoria-kits.webp", items: [
+    { id: 7849699, n: "Kit T15", p: 9.00, img: "kit_t15", c: "#5aaaff", v: ["Armadura completa T15", "Espada, hacha y pico T15"] },
+    { id: 7849701, n: "Kit T16", p: 14.00, img: "kit_t16", c: "#ff5a78", v: ["Armadura completa T16", "Espada, hacha y pico T16"] },
+    { id: 7849703, n: "Kit T17", p: 22.00, img: "kit_t17", c: "#ffaa3c", top: "EL MÁS FUERTE", v: ["Armadura completa T17", "Espada, hacha y pico T17"] },
+  ]},
+];
+
+const $ = s => document.querySelector(s);
+const dinero = n => "$" + n.toFixed(2);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function pintar() {
+  $("#tienda").innerHTML = CATS.map(cat => `
+    <section class="cat" id="${cat.id}">
+      <div class="cat-head"><img src="${cat.img}" alt=""><div><h2>${cat.titulo}</h2><p>${cat.sub}</p></div></div>
+      <div class="grid">${cat.items.map(it => `
+        <article class="card" style="--c:${it.c}">
+          ${it.top ? `<span class="cinta">${it.top}</span>` : ""}
+          <div class="foto"><img src="img/${it.img}.webp" alt="${esc(it.n)}" loading="lazy"></div>
+          <div class="cuerpo">
+            <h3>${esc(it.n)}</h3>
+            <ul>${it.v.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+            <div class="precio"><b>${dinero(it.p)}</b><small>USD</small></div>
+            <button class="btn btn-blue" data-id="${it.id}">Comprar</button>
+          </div>
+        </article>`).join("")}
+      </div>
+    </section>`).join("");
+}
+pintar();
+
+// precios en vivo desde Tebex (si hay token)
+async function preciosVivos() {
+  if (!TOKEN) return;
+  try {
+    const r = await fetch(`${API}/accounts/${TOKEN}/categories?includePackages=1`);
+    const j = await r.json();
+    const vivos = {};
+    for (const c of j.data || []) for (const p of c.packages || []) vivos[p.id] = p.total_price ?? p.base_price;
+    let cambio = false;
+    for (const cat of CATS) for (const it of cat.items) if (vivos[it.id] != null && vivos[it.id] !== it.p) { it.p = +vivos[it.id]; cambio = true; }
+    if (cambio) pintar();
+  } catch (e) { /* se quedan los precios de la página */ }
+}
+preciosVivos();
+
+// IP y estado del server
+$("#ip").onclick = async () => { try { await navigator.clipboard.writeText("domimc.xyz"); $("#ipmsg").textContent = "¡copiada!"; setTimeout(() => $("#ipmsg").textContent = "click para copiar", 1800); } catch (e) {} };
+fetch("https://api.mcsrvstat.us/3/domimc.xyz").then(r => r.json()).then(d => {
+  if (d.online) { $("#dot").classList.add("on"); $("#estado").textContent = `En línea · ${d.players?.online ?? 0} jugando ahora`; }
+  else $("#estado").textContent = "El server está apagado ahora mismo";
+}).catch(() => $("#estado").textContent = "Entra con domimc.xyz");
+
+// compra
+let actual = null, bedrock = false;
+const buscar = id => CATS.flatMap(c => c.items).find(i => i.id === id);
+document.addEventListener("click", e => {
+  const b = e.target.closest("button[data-id]");
+  if (!b) return;
+  actual = buscar(+b.dataset.id);
+  $("#m-img").src = `img/${actual.img}.webp`;
+  $("#m-nombre").textContent = actual.n;
+  $("#m-nombre").style.color = actual.c;
+  $("#m-precio").textContent = dinero(actual.p) + " USD";
+  $("#m-error").textContent = "";
+  try { $("#usuario").value = localStorage.getItem("domimc_usuario") || ""; bedrock = localStorage.getItem("domimc_bedrock") === "1"; } catch (e) {}
+  plataforma();
+  $("#velo").classList.add("on");
+  setTimeout(() => $("#usuario").focus(), 50);
+});
+function plataforma() {
+  $("#p-java").classList.toggle("on", !bedrock); $("#p-bedrock").classList.toggle("on", bedrock);
+  $("#m-nota").textContent = bedrock ? "Bedrock: escribe tu nombre normal, le ponemos el punto (.) adelante solos." : "Escríbelo igual que en el juego, con mayúsculas y minúsculas.";
+}
+$("#p-java").onclick = () => { bedrock = false; plataforma(); };
+$("#p-bedrock").onclick = () => { bedrock = true; plataforma(); };
+const cerrar = () => $("#velo").classList.remove("on");
+$("#cerrar").onclick = cerrar;
+$("#velo").onclick = e => { if (e.target.id === "velo") cerrar(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
+$("#usuario").addEventListener("keydown", e => { if (e.key === "Enter") $("#pagar").click(); });
+
+$("#pagar").onclick = async () => {
+  let u = $("#usuario").value.trim().replace(/^\./, "");
+  if (!/^[A-Za-z0-9_ ]{3,16}$/.test(u)) { $("#m-error").textContent = "Escribe un nombre válido (3 a 16 letras, números o _)."; return; }
+  if (bedrock) u = "." + u.replace(/ /g, "_");
+  try { localStorage.setItem("domimc_usuario", $("#usuario").value.trim()); localStorage.setItem("domimc_bedrock", bedrock ? "1" : "0"); } catch (e) {}
+  if (!TOKEN) { $("#m-error").textContent = "La tienda se está terminando de configurar. ¡Vuelve en un rato!"; return; }
+  const btn = $("#pagar"); btn.disabled = true; btn.textContent = "Preparando…"; $("#m-error").textContent = "";
+  try {
+    const aqui = location.href.split("#")[0];
+    const r = await fetch(`${API}/accounts/${TOKEN}/baskets`, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username: u, complete_url: aqui + "#gracias", cancel_url: aqui, complete_auto_redirect: true }) });
+    const cesta = (await r.json()).data;
+    if (!cesta?.ident) throw new Error("no se pudo crear el carrito");
+    const r2 = await fetch(`${API}/baskets/${cesta.ident}/packages`, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ package_id: actual.id, quantity: 1 }) });
+    const lleno = (await r2.json()).data;
+    const link = lleno?.links?.checkout || cesta.links?.checkout;
+    if (!link) throw new Error("no hay link de pago");
+    location.href = link;
+  } catch (e) {
+    $("#m-error").textContent = "No se pudo abrir el pago. Intenta otra vez en un momento.";
+    btn.disabled = false; btn.textContent = "Ir a pagar";
+  }
+};
+
+if (location.hash === "#gracias") setTimeout(() => alert("¡Gracias por tu compra! En unos segundos lo recibes en el server."), 300);
+</script>
+</body>
+</html>
