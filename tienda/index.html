@@ -277,8 +277,8 @@ const CATS = [
   { id: "unban", nombre: "Unban", txt: "¿Te banearon? Con el unban se quita tu baneo y puedes volver a jugar.", items: [
     { id: 7850009, n: "Unban", p: 10, f: "candado", c: C("#d9474b", "#ff9a8f", "#8e1f22"), v: ["Quita tu baneo (normal o temporal)", "Se aplica solo en unos segundos", "No sirve para baneos por estafa, contracargos o por dañar el servidor", "Si te vuelven a banear, hay que comprarlo otra vez"] },
   ]},
-  { id: "aporte", nombre: "Aporte", txt: "Apoya al servidor con lo que quieras, desde <b>$3</b> hasta <b>$50</b>. Todo se usa para mantener y mejorar DomiMC.", items: [
-    { id: 7850011, n: "Aporte libre", p: 1, libre: true, f: "esmeralda", c: C("#2fbf6a", "#8ff0b4", "#16713b"), v: ["Tú eliges cuánto aportar: de $3 a $50", "Ayuda a pagar el servidor", "¡Gracias por apoyar a DomiMC!"] },
+  { id: "aporte", nombre: "Colaborador", txt: "Consigue el rol <b>Colaborador</b> en nuestro Discord. Tú eliges el precio, desde <b>$3</b> hasta <b>$50</b>, y con eso también ayudas a mantener DomiMC.", items: [
+    { id: 7850011, n: "Rol Colaborador", p: 1, libre: true, f: "esmeralda", c: C("#2fbf6a", "#8ff0b4", "#16713b"), v: ["Rol Colaborador en el Discord de DomiMC", "Tú eliges el precio: de $3 a $50", "Al pagar, conecta tu Discord para recibir el rol"] },
   ]},
 ];
 for (const cat of CATS) for (const it of cat.items) it.img = pix(it.f, it.c);
@@ -293,8 +293,8 @@ const cabeza = (n, t) => `https://mc-heads.net/avatar/${encodeURIComponent(n.rep
 function tarjeta(it) {
   if (it.libre) return `<div class="prod"><img class="ico" src="${it.img}" alt=""><h3>${esc(it.n)}</h3>
     <div class="precio">$3 – $50 <small>USD</small></div>
-    <div class="monto"><span>$</span><input type="number" min="3" max="50" step="1" value="5" id="monto-${it.id}" aria-label="Monto del aporte"></div>
-    <div class="botones"><button class="b-info" data-info="${it.id}" title="Ver qué incluye">i</button>${PRONTO ? `<button class="b-comprar b-pronto" disabled>Muy pronto</button>` : `<button class="b-comprar" data-comprar="${it.id}">Aportar</button>`}</div></div>`;
+    <div class="monto"><span>$</span><input type="number" min="3" max="50" step="1" value="5" id="monto-${it.id}" aria-label="Precio que eliges"></div>
+    <div class="botones"><button class="b-info" data-info="${it.id}" title="Ver qué incluye">i</button>${PRONTO ? `<button class="b-comprar b-pronto" disabled>Muy pronto</button>` : `<button class="b-comprar" data-comprar="${it.id}">+ Comprar</button>`}</div></div>`;
   return `<div class="prod"><img class="ico" src="${it.img}" alt=""><h3>${esc(it.n)}</h3>
     <div class="precio">${precio(it.p)} <small>USD</small></div>
     <div class="botones"><button class="b-info" data-info="${it.id}" title="Ver qué incluye">i</button>${PRONTO ? `<button class="b-comprar b-pronto" disabled>Muy pronto</button>` : `<button class="b-comprar" data-comprar="${it.id}">+ Comprar</button>`}</div></div>`;
