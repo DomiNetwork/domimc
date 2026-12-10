@@ -224,8 +224,8 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/* Cuando exista la tienda de Tebex, pon aquí su link (por ejemplo "https://domimc.tebex.io") */
-var TIENDA = "https://domimc.tebex.io";
+/* Link del botón Tienda: nuestra tienda propia (la de Tebex, domimc.tebex.io, solo abre cuando Tebex la aprueba) */
+var TIENDA = "/tienda/";
 var IP = "domimc.xyz";
 
 function aviso(t) {
@@ -247,7 +247,7 @@ document.getElementById("copiar-ip").addEventListener("click", function () {
 });
 
 if (TIENDA) {
-  document.querySelectorAll(".js-tienda").forEach(function (a) { a.href = TIENDA; a.target = "_blank"; a.rel = "noopener"; });
+  document.querySelectorAll(".js-tienda").forEach(function (a) { a.href = TIENDA; });
   var b = document.getElementById("btn-tienda");
   b.textContent = "Ir a la tienda"; b.classList.remove("btn-line"); b.classList.add("btn-main");
   document.getElementById("tienda-txt").textContent = "Compra un rango con tarjeta, PayPal y más. Pon tu nombre de Minecraft (si juegas en Bedrock, con un punto adelante, como .TuNombre) y el rango te llega solo al juego en unos segundos.";
