@@ -267,7 +267,7 @@ const CATS = [
   { id: "llaves", nombre: "Llaves", txt: "Ábrelas en las crates del spawn de FullPvP. Si compras desconectado, te esperan guardadas.", items: [
     { id: 7839775, n: "Llave OP", p: 2, f: "llave", c: C("#f0c93a", "#fff0a0", "#a8860f"), v: ["1 llave de la Crate OP", "Equipo Tier 12 a Tier 15", "Cheques de $150.000, $250.000 y $400.000"] },
     { id: 7849697, n: "Llave Mega", p: 6, f: "llave", c: C("#a557f2", "#d4a8ff", "#6a2cab"), v: ["1 llave de la Crate Mega", "Equipo Tier 16 a Tier 18", "Cheques de $1.000.000, $1.500.000 y $2.500.000", "Premio especial: rango Domi+ permanente"] },
-    { id: 7839780, n: "Llave Todo o Nada", p: 15, f: "llave", c: C("#e0413b", "#ff9a8f", "#93201c"), v: ["1 llave de la Crate Todo o Nada", "Un premio muy grande… o nada"] },
+    { id: 7839780, n: "Llave Todo o Nada", p: 15, f: "llave", c: C("#e0413b", "#ff9a8f", "#93201c"), v: ["1 llave de la Crate Todo o Nada", "50%: rango Domi permanente", "50%: 1 Llave OP (premio de consuelo)"] },
   ]},
   { id: "kits", nombre: "Kits", txt: "Kit completo de un tier: armadura, espada, hacha y pico. Te llega al entrar a FullPvP.", items: [
     { id: 7849699, n: "Kit Tier 15", p: 9, f: "peto", c: C("#4b8fe0", "#9cc6ff", "#24569a"), v: ["Casco, peto, pantalones y botas Tier 15", "Espada, hacha y pico Tier 15"] },
@@ -276,9 +276,6 @@ const CATS = [
   ]},
   { id: "unban", nombre: "Unban", txt: "¿Te banearon? Con el unban se quita tu baneo y puedes volver a jugar.", items: [
     { id: 7850009, n: "Unban", p: 10, f: "candado", c: C("#d9474b", "#ff9a8f", "#8e1f22"), v: ["Quita tu baneo (normal o temporal)", "Se aplica solo en unos segundos", "No sirve para baneos por estafa, contracargos o por dañar el servidor", "Si te vuelven a banear, hay que comprarlo otra vez"] },
-  ]},
-  { id: "aporte", nombre: "Colaborador", txt: "Consigue el rol <b>Colaborador</b> en nuestro Discord. Tú eliges el precio, desde <b>$3</b> hasta <b>$50</b>, y con eso también ayudas a mantener DomiMC.", items: [
-    { id: 7850011, n: "Rol Colaborador", p: 1, libre: true, f: "esmeralda", c: C("#2fbf6a", "#8ff0b4", "#16713b"), v: ["Rol Colaborador en el Discord de DomiMC", "Tú eliges el precio: de $3 a $50", "Al pagar, conecta tu Discord para recibir el rol"] },
   ]},
 ];
 for (const cat of CATS) for (const it of cat.items) it.img = pix(it.f, it.c);
