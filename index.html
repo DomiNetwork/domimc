@@ -70,6 +70,19 @@ header { position: relative; padding: 18px 0 26px;
 .cats a:hover { background: var(--panel2); color: var(--fg); }
 .cats a.on { color: var(--gold); background: var(--panel2); font-weight: 800; }
 .cats a span { font-size: 12px; color: var(--dim); font-weight: 700; }
+.cats .grupo { padding: 12px 16px 6px; font-size: 11px; font-weight: 900; color: var(--gold); text-transform: uppercase; letter-spacing: .07em; border-top: 1px solid var(--line); }
+.cats .grupo + a { border-top: 0; }
+.cats .pronto { display: flex; align-items: center; justify-content: space-between; padding: 11px 16px; color: var(--dim); font-weight: 600; border-top: 1px solid var(--line); cursor: default; }
+.cats .pronto em, .modo em { font-style: normal; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; background: #ffffff12; color: var(--muted); padding: 2px 8px; border-radius: 20px; white-space: nowrap; }
+.modos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 8px; }
+.modo { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 16px 12px; text-align: center; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.modo b { font-size: 17px; font-weight: 900; color: var(--fg); letter-spacing: .02em; }
+.modo small { font-size: 12px; line-height: 1.35; }
+.modo.activo { border-color: var(--gold); cursor: pointer; }
+.modo.activo:hover { background: #ffffff10; }
+.modo.activo em { background: var(--gold); color: #1a1300; }
+.modo:not(.activo) { opacity: .6; }
+@media (max-width: 700px) { .modos { grid-template-columns: repeat(2, 1fr); } }
 .top { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
 .top img { width: 42px; height: 42px; border-radius: 4px; image-rendering: pixelated; background: #2a2830; }
 .top b { display: block; color: var(--gold); }
@@ -266,7 +279,7 @@ function pix(forma, c) {
 const C = (base, claro, oscuro) => ({ base, claro, oscuro });
 
 const CATS = [
-  { id: "rangos", nombre: "Rangos", txt: "Todos los rangos son <b>permanentes</b>. Se activan solos en unos segundos, aunque estés desconectado.", items: [
+  { id: "rangos", modo: "fullpvp", nombre: "Rangos", txt: "Rangos de la modalidad <b>FullPvP</b>: solo sirven en FullPvP. Son <b>permanentes</b> y se activan solos en unos segundos, aunque estés desconectado.", items: [
     { id: 7831823, n: "VIP", p: 2.5, f: "escudo", c: C("#3cb35c", "#7ee39a", "#23743a"), v: ["Prefijo VIP en el chat y en el TAB", "Kit VIP cada 3 días (/kits): equipo Tier 4 y cheque de $2.000", "4 mochilas (/pv)"] },
     { id: 7831826, n: "VIP+", p: 5, f: "escudo", c: C("#25a9cf", "#79dcf2", "#16708a"), v: ["Prefijo VIP+", "Kit VIP+ cada 3 días: equipo Tier 6 y cheque de $5.000", "5 mochilas (/pv)"] },
     { id: 7839767, n: "Chamán", p: 8, f: "escudo", c: C("#2a9d64", "#6fd8a2", "#1a6340"), v: ["Prefijo Chamán", "Kit Chamán cada 3 días: equipo Tier 8 y cheque de $10.000", "6 mochilas (/pv)"] },
@@ -275,21 +288,29 @@ const CATS = [
     { id: 7831832, n: "Domi", p: 18, f: "escudo", c: C("#b547c9", "#e18cf0", "#742a83"), v: ["Prefijo Domi", "Kit Domi cada 3 días: equipo Tier 12 y cheque de $25.000", "14 mochilas (/pv)", "Acceso a la Mina OP"] },
     { id: 7831834, n: "Domi+", p: 25, f: "corona", c: C("#f2b631", "#ffe08a", "#b47c0c"), v: ["Prefijo Domi+ (el rango más alto)", "Kit Domi+ cada 3 días: equipo Tier 13 y cheque de $40.000", "25 mochilas (/pv)", "Acceso a la Mina OP"] },
   ]},
-  { id: "llaves", nombre: "Llaves", txt: "Ábrelas en las crates del spawn de FullPvP. Si compras desconectado, te esperan guardadas.", items: [
+  { id: "llaves", modo: "fullpvp", nombre: "Llaves", txt: "Ábrelas en las crates del spawn de FullPvP. Si compras desconectado, te esperan guardadas.", items: [
     { id: 7839775, n: "Llave OP", p: 2, f: "llave", c: C("#f0c93a", "#fff0a0", "#a8860f"), v: ["1 llave de la Crate OP", "Equipo Tier 12 a Tier 15", "Cheques de $150.000, $250.000 y $400.000"] },
     { id: 7849697, n: "Llave Mega", p: 6, f: "llave", c: C("#a557f2", "#d4a8ff", "#6a2cab"), v: ["1 llave de la Crate Mega", "Equipo Tier 16 a Tier 18", "Cheques de $1.000.000, $1.500.000 y $2.500.000", "Premio especial: rango Domi+ permanente"] },
     { id: 7839780, n: "Llave Todo o Nada", p: 15, f: "llave", c: C("#e0413b", "#ff9a8f", "#93201c"), v: ["1 llave de la Crate Todo o Nada", "50%: rango Domi permanente", "50%: 1 Llave OP (premio de consuelo)"] },
   ]},
-  { id: "kits", nombre: "Kits", txt: "Kit completo de un tier: armadura, espada, hacha y pico. Te llega al entrar a FullPvP.", items: [
+  { id: "kits", modo: "fullpvp", nombre: "Kits", txt: "Kit completo de un tier: armadura, espada, hacha y pico. Te llega al entrar a FullPvP.", items: [
     { id: 7849699, n: "Kit Tier 15", p: 9, f: "peto", c: C("#4b8fe0", "#9cc6ff", "#24569a"), v: ["Casco, peto, pantalones y botas Tier 15", "Espada, hacha y pico Tier 15"] },
     { id: 7849701, n: "Kit Tier 16", p: 14, f: "peto", c: C("#d9475f", "#ff9aab", "#8e2235"), v: ["Casco, peto, pantalones y botas Tier 16", "Espada, hacha y pico Tier 16"] },
     { id: 7849703, n: "Kit Tier 17", p: 22, f: "peto", c: C("#e9952f", "#ffcb8a", "#9a5a12"), v: ["Casco, peto, pantalones y botas Tier 17", "Espada, hacha y pico Tier 17"] },
   ]},
-  { id: "unban", nombre: "Unban", txt: "¿Te banearon? Con el unban se quita tu baneo y puedes volver a jugar.", items: [
+  { id: "unban", modo: "general", nombre: "Unban", txt: "¿Te banearon? Con el unban se quita tu baneo y puedes volver a jugar.", items: [
     { id: 7850009, n: "Unban", p: 10, f: "candado", c: C("#d9474b", "#ff9a8f", "#8e1f22"), v: ["Quita tu baneo (normal o temporal)", "Se aplica solo en unos segundos", "No sirve para baneos por estafa, contracargos o por dañar el servidor", "Si te vuelven a banear, hay que comprarlo otra vez"] },
   ]},
 ];
 for (const cat of CATS) for (const it of cat.items) it.img = pix(it.f, it.c);
+/* Modalidades: cada una tiene sus propios rangos, llaves y kits. Para abrir una nueva: activo: true y poner modo: "<id>" en sus categorias. */
+const MODOS = [
+  { id: "fullpvp", n: "FullPvP", txt: "Minas, tiers, crates y PvP.", activo: true },
+  { id: "worldbox", n: "WorldBox", txt: "Nueva modalidad." },
+  { id: "showbox", n: "ShowBox", txt: "Nueva modalidad." },
+  { id: "gensop", n: "GensOP", txt: "Nueva modalidad." },
+];
+const nomModo = id => MODOS.find(m => m.id === id)?.n || "";
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -315,11 +336,15 @@ function inicio() {
       <div class="meta"><div>Meta mensual <span>${meta ?? 0}%</span></div><i><b style="width:${meta ?? 0}%"></b></i></div>
     </div>
     <div class="parrafos">
-      <p>Bienvenido a la tienda de DomiMC. Para empezar, elige una categoría del menú.</p>
-      <p>Todos los rangos son <b>permanentes</b>. Lo que compres llega solo al servidor en unos segundos.</p>
+      <p>Bienvenido a la tienda de DomiMC. Para empezar, elige una <b>modalidad</b>.</p>
+      <p>Cada modalidad tiene <b>sus propios rangos</b>: un rango de FullPvP solo sirve en FullPvP. Lo que compres llega solo al servidor en unos segundos.</p>
       <p>Si juegas en <b>Bedrock</b>, elige "Bedrock" al comprar y pon tu nombre normal.</p>
       ${PRONTO ? `<p><b style="color:var(--gold)">La tienda abre muy pronto.</b> Estamos terminando de activar los pagos.</p>` : ""}
     </div>
+    <div class="sub">Elige tu modalidad</div>
+    <div class="modos">${MODOS.map(m => m.activo
+      ? `<a class="modo activo" href="#rangos"><b>${m.n}</b><small>${m.txt}</small><em>Ver tienda</em></a>`
+      : `<div class="modo"><b>${m.n}</b><small>${m.txt}</small><em>Próximamente</em></div>`).join("")}</div>
     <div class="sub">Lo más comprado</div>
     <div class="destacados">${[7831834, 7849697, 7849703].map(id => tarjeta(todos().find(i => i.id === id))).join("")}</div>
     <div class="sub">Métodos de pago</div>
@@ -330,12 +355,21 @@ function inicio() {
 function categoria(id) {
   const cat = CATS.find(c => c.id === id);
   if (!cat) return inicio();
-  $("#vista").innerHTML = `<h1><small>Navegando</small>${cat.nombre}</h1><div class="parrafos" style="text-align:left;margin-top:8px"><p>${cat.txt}</p></div>
+  $("#vista").innerHTML = `<h1><small>${cat.modo === "general" ? "Para toda la red" : "Modalidad " + nomModo(cat.modo)}</small>${cat.nombre}${cat.modo !== "general" ? " " + nomModo(cat.modo) : ""}</h1><div class="parrafos" style="text-align:left;margin-top:8px"><p>${cat.txt}</p></div>
     <div class="grid">${cat.items.map(tarjeta).join("")}</div>`;
   marcar(id);
 }
 function marcar(id) {
-  $("#cats").innerHTML = `<a href="#" class="${id ? "" : "on"}">Inicio</a>` + CATS.map(c => `<a href="#${c.id}" class="${c.id === id ? "on" : ""}">${c.nombre}<span>${c.items.length}</span></a>`).join("");
+  const enlace = c => `<a href="#${c.id}" class="${c.id === id ? "on" : ""}">${c.nombre}<span>${c.items.length}</span></a>`;
+  let h = `<a href="#" class="${id ? "" : "on"}">Inicio</a>`;
+  for (const m of MODOS) {
+    const cs = CATS.filter(c => c.modo === m.id);
+    if (m.activo && cs.length) h += `<div class="grupo">${m.n}</div>` + cs.map(enlace).join("");
+    else h += `<div class="pronto">${m.n}<em>Pronto</em></div>`;
+  }
+  const gen = CATS.filter(c => c.modo === "general");
+  if (gen.length) h += `<div class="grupo">Toda la red</div>` + gen.map(enlace).join("");
+  $("#cats").innerHTML = h;
 }
 function ruta() { const h = location.hash.slice(1); if (h === "gracias") { inicio(); gracias(); } else if (h) categoria(h); else inicio(); }
 addEventListener("hashchange", () => { ruta(); if (innerWidth < 900) $("#vista").scrollIntoView({ behavior: "smooth" }); });
