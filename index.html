@@ -74,7 +74,7 @@ header { position: relative; padding: 18px 0 26px;
 .cats .grupo + a { border-top: 0; }
 .cats .pronto { display: flex; align-items: center; justify-content: space-between; padding: 11px 16px; color: var(--dim); font-weight: 600; border-top: 1px solid var(--line); cursor: default; }
 .cats .pronto em, .modo em { font-style: normal; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; background: #ffffff12; color: var(--muted); padding: 2px 8px; border-radius: 20px; white-space: nowrap; }
-.modos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 8px; }
+.modos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 8px; max-width: 460px; margin-left: auto; margin-right: auto; }
 .modo { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 16px 12px; text-align: center; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .modo b { font-size: 17px; font-weight: 900; color: var(--fg); letter-spacing: .02em; }
 .modo small { font-size: 12px; line-height: 1.35; }
@@ -82,7 +82,6 @@ header { position: relative; padding: 18px 0 26px;
 .modo.activo:hover { background: #ffffff10; }
 .modo.activo em { background: var(--gold); color: #1a1300; }
 .modo:not(.activo) { opacity: .6; }
-@media (max-width: 700px) { .modos { grid-template-columns: repeat(2, 1fr); } }
 .top { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
 .top img { width: 42px; height: 42px; border-radius: 4px; image-rendering: pixelated; background: #2a2830; }
 .top b { display: block; color: var(--gold); }
@@ -306,9 +305,7 @@ for (const cat of CATS) for (const it of cat.items) it.img = pix(it.f, it.c);
 /* Modalidades: cada una tiene sus propios rangos, llaves y kits. Para abrir una nueva: activo: true y poner modo: "<id>" en sus categorias. */
 const MODOS = [
   { id: "fullpvp", n: "FullPvP", txt: "Minas, tiers, crates y PvP.", activo: true },
-  { id: "worldbox", n: "WorldBox", txt: "Nueva modalidad." },
-  { id: "showbox", n: "ShowBox", txt: "Nueva modalidad." },
-  { id: "gensop", n: "GensOP", txt: "Nueva modalidad." },
+  { id: "pronto", n: "???", txt: "Nuevas modalidades muy pronto." },
 ];
 const nomModo = id => MODOS.find(m => m.id === id)?.n || "";
 
@@ -365,7 +362,7 @@ function marcar(id) {
   for (const m of MODOS) {
     const cs = CATS.filter(c => c.modo === m.id);
     if (m.activo && cs.length) h += `<div class="grupo">${m.n}</div>` + cs.map(enlace).join("");
-    else h += `<div class="pronto">${m.n}<em>Pronto</em></div>`;
+    else h += `<div class="pronto">Nuevas modalidades<em>Pronto</em></div>`;
   }
   const gen = CATS.filter(c => c.modo === "general");
   if (gen.length) h += `<div class="grupo">Toda la red</div>` + gen.map(enlace).join("");
