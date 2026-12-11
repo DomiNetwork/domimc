@@ -218,7 +218,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 34px; color: var(--d
   <aside>
     <button class="selector" id="ir-cats" type="button">
       <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="16" r="3"/><path d="m20.2 18.2 1.8 1.8"/></svg>
-      <span><small>Haz clic aquí para</small><b>Selecciona una categoría</b></span>
+      <span><small>Haz clic aquí para</small><b>Selecciona una modalidad</b></span>
     </button>
     <div class="caja menu-cats" style="margin-top:18px">
       <div class="caja-tit"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 4h18v4H3zM4 10h16v10H4z"/></svg>Categorías</div>
@@ -371,7 +371,7 @@ function marcar(id) {
 function ruta() { const h = location.hash.slice(1); if (h === "gracias") { inicio(); gracias(); } else if (h) categoria(h); else inicio(); }
 addEventListener("hashchange", () => { ruta(); if (innerWidth < 900) $("#vista").scrollIntoView({ behavior: "smooth" }); });
 ruta();
-$("#ir-cats").onclick = () => { location.hash = "rangos"; };
+$("#ir-cats").onclick = () => { if (location.hash && location.hash !== "#") location.hash = ""; setTimeout(() => $(".modos")?.scrollIntoView({ behavior: "smooth", block: "center" }), 50); };
 
 /* ---------- datos en vivo ---------- */
 fetch(`${API}/accounts/${TOKEN}/categories?includePackages=1`).then(r => r.json()).then(j => {
