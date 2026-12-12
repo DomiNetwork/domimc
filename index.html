@@ -166,6 +166,63 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 34px; color: var(--d
 .error { font-size: 13px; color: var(--red); min-height: 1em; }
 .vent .b-comprar { flex: none; height: 42px; font-size: 14px; }
 
+/* ---------- carrito ---------- */
+.barra-der { display: flex; align-items: center; gap: 14px; }
+.b-carro { position: relative; display: flex; align-items: center; gap: 8px; background: #ffffff12; border: 0; color: var(--fg); font-weight: 800; font-size: 13px; padding: 8px 14px 8px 12px; border-radius: 30px; cursor: pointer; }
+.b-carro:hover { background: #ffffff1e; }
+.b-carro .num, .flota .num { position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--red); color: #fff; font-size: 11px; font-weight: 900; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--bg); }
+.b-carro .num:empty, .flota .num:empty { display: none; }
+.flota { position: fixed; right: 18px; bottom: 18px; z-index: 25; display: flex; align-items: center; gap: 10px; background: var(--green); color: #fff; border: 0; border-radius: 40px; padding: 12px 20px 12px 16px; font-weight: 800; font-size: 15px; cursor: pointer; box-shadow: inset 0 -4px 0 var(--green2), 0 10px 28px #000a; transition: transform .15s; }
+.flota:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.flota.vacio-c { background: #3a3842; box-shadow: inset 0 -4px 0 #2a2830, 0 10px 28px #000a; }
+.flota.salta { animation: salta .45s; }
+@keyframes salta { 30% { transform: scale(1.14); } 60% { transform: scale(.95); } }
+.paso { display: flex; align-items: center; height: 34px; border-radius: 4px; background: #0e0d11; border: 1px solid var(--line); overflow: hidden; }
+.paso button { width: 32px; height: 100%; border: 0; background: var(--green); color: #fff; font-size: 18px; font-weight: 900; cursor: pointer; line-height: 1; }
+.paso button:hover { filter: brightness(1.12); }
+.paso button:disabled { background: #3a3842; color: var(--dim); cursor: not-allowed; filter: none; }
+.paso button.menos { background: #3a3842; }
+.paso span { flex: 1; min-width: 34px; text-align: center; font-weight: 800; font-size: 14px; }
+.botones .paso { flex: 1; }
+.en-carro { font-size: 11px; color: var(--green); font-weight: 800; margin-top: 6px; min-height: 16px; }
+.velo-c { position: fixed; inset: 0; z-index: 40; background: #000a; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.velo-c.on { opacity: 1; pointer-events: auto; }
+.carro { position: fixed; top: 0; right: 0; bottom: 0; z-index: 41; width: min(420px, 100%); background: var(--panel); box-shadow: -20px 0 60px #000c; display: flex; flex-direction: column; transform: translateX(105%); transition: transform .25s ease; }
+.carro.on { transform: none; }
+.carro-cab { display: flex; align-items: center; gap: 10px; padding: 16px 18px; background: var(--panel2); }
+.carro-cab h3 { margin: 0; font-size: 18px; font-weight: 900; }
+.carro-cab small { color: var(--muted); font-weight: 700; }
+.carro-cab button { margin-left: auto; background: none; border: 0; color: var(--muted); font-size: 26px; cursor: pointer; }
+.carro-lista { flex: 1; overflow-y: auto; padding: 8px 18px; }
+.linea { display: grid; grid-template-columns: 48px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.linea img { width: 48px; height: 48px; image-rendering: pixelated; }
+.linea b { display: block; font-size: 14px; }
+.linea small { display: block; color: var(--dim); font-size: 12px; font-weight: 700; }
+.linea .der { display: grid; justify-items: end; gap: 6px; }
+.linea .sub-t { color: var(--gold); font-weight: 800; font-size: 14px; }
+.linea .paso { height: 30px; }
+.linea .paso button { width: 28px; font-size: 16px; }
+.linea .paso span { min-width: 30px; font-size: 13px; }
+.quitar { background: none; border: 0; color: var(--dim); font-size: 12px; font-weight: 700; cursor: pointer; padding: 0; }
+.quitar:hover { color: var(--red); }
+.carro-vacio { text-align: center; color: var(--muted); padding: 50px 10px; }
+.carro-vacio svg { color: var(--dim); margin-bottom: 10px; }
+.carro-pie { padding: 14px 18px 16px; background: var(--panel2); display: grid; gap: 8px; }
+.carro-pie .nota { margin: -2px 0 0; font-size: 11.5px; }
+.carro-pie .error:empty { display: none; }
+.carro-pie .plat button { padding: 7px; }
+.carro.on ~ .aviso-t { bottom: auto; top: 18px; }
+.carro-pie label { font-size: 13px; font-weight: 700; }
+.carro-pie input { width: 100%; background: #0e0d11; border: 1px solid var(--line); border-radius: 4px; color: var(--fg); font: 600 15px "Montserrat", sans-serif; padding: 10px 12px; outline: none; }
+.carro-pie input:focus { border-color: var(--gold); }
+.total { display: flex; justify-content: space-between; align-items: baseline; font-weight: 900; font-size: 15px; text-transform: uppercase; }
+.total span { color: var(--gold); font-size: 24px; }
+.carro-pie .b-comprar { height: 46px; font-size: 15px; flex: none; }
+.vaciar { background: none; border: 0; color: var(--dim); font-size: 12px; font-weight: 700; cursor: pointer; justify-self: center; }
+.vaciar:hover { color: var(--red); }
+.aviso-t { position: fixed; left: 50%; bottom: 86px; z-index: 50; transform: translate(-50%, 20px); background: #111; border: 1px solid var(--green); color: var(--fg); font-weight: 700; font-size: 14px; padding: 10px 16px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; white-space: nowrap; box-shadow: 0 10px 30px #000a; }
+.aviso-t.on { opacity: 1; transform: translate(-50%, 0); }
+
 @media (max-width: 900px) {
   .cuerpo { display: flex; flex-direction: column; gap: 14px; align-items: stretch; }
   aside { display: contents; }
@@ -184,6 +241,12 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 34px; color: var(--d
   .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
   .destacados { grid-template-columns: 1fr; }
   .panel { padding: 16px; }
+  .b-carro .txt { display: none; }
+  .prod { padding: 14px 10px 12px; }
+  .b-comprar { white-space: nowrap; font-size: 12px; padding: 0 6px; }
+  .botones .paso button { width: 28px; }
+  .botones .paso span { min-width: 22px; }
+  .flota { right: 12px; bottom: 12px; padding: 11px 16px 11px 14px; }
 }
 </style>
 </head>
@@ -193,10 +256,16 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 34px; color: var(--d
   <div class="wrap">
     <div class="barra">
       <a class="pill" href="https://discord.gg/9CbNtsRUb7" target="_blank" rel="noopener">Discord</a>
-      <button class="cuenta" id="cuenta" type="button">
-        <span><b id="cuenta-nombre">Invitado</b><small id="cuenta-sub">Haz clic para poner tu nombre</small></span>
-        <img id="cuenta-cabeza" src="https://mc-heads.net/avatar/MHF_Question/36" alt="">
-      </button>
+      <div class="barra-der">
+        <button class="b-carro" id="carro-arriba" type="button" aria-label="Ver carrito">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM1 2h3.3l.9 2H22l-3.6 8.2A2 2 0 0 1 16.6 13H8.1l-1 1.8V15h12v2H7a2 2 0 0 1-1.8-3l1.4-2.5L3 4H1z"/></svg>
+          <span class="txt">Carrito</span><span class="num" id="num-arriba"></span>
+        </button>
+        <button class="cuenta" id="cuenta" type="button">
+          <span><b id="cuenta-nombre">Invitado</b><small id="cuenta-sub">Haz clic para poner tu nombre</small></span>
+          <img id="cuenta-cabeza" src="https://mc-heads.net/avatar/MHF_Question/36" alt="">
+        </button>
+      </div>
     </div>
     <div class="logo-fila">
       <div class="lado" id="ip" title="Copiar IP">
@@ -246,6 +315,22 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 34px; color: var(--d
 
 <footer>© DomiMC Network · Pagos procesados por Tebex · <a href="https://domimc.xyz">domimc.xyz</a></footer>
 
+<button class="flota vacio-c" id="flota" type="button" aria-label="Ver carrito">
+  <span style="position:relative;display:grid"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM1 2h3.3l.9 2H22l-3.6 8.2A2 2 0 0 1 16.6 13H8.1l-1 1.8V15h12v2H7a2 2 0 0 1-1.8-3l1.4-2.5L3 4H1z"/></svg><span class="num" id="num-flota"></span></span>
+  <span id="total-flota">$0.00</span>
+</button>
+<div class="velo-c" id="velo-c"></div>
+<aside class="carro" id="carro" role="dialog" aria-modal="true" aria-label="Carrito de compras">
+  <div class="carro-cab">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--gold)"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM1 2h3.3l.9 2H22l-3.6 8.2A2 2 0 0 1 16.6 13H8.1l-1 1.8V15h12v2H7a2 2 0 0 1-1.8-3l1.4-2.5L3 4H1z"/></svg>
+    <div><h3>Tu carrito</h3><small id="carro-cuenta">0 productos</small></div>
+    <button id="carro-cerrar" aria-label="Cerrar">&times;</button>
+  </div>
+  <div class="carro-lista" id="carro-lista"></div>
+  <div class="carro-pie" id="carro-pie"></div>
+</aside>
+<div class="aviso-t" id="aviso-t"></div>
+
 <div class="velo" id="velo">
   <div class="vent" role="dialog" aria-modal="true">
     <div class="vent-cab"><img id="v-ico" alt=""><div><h3 id="v-tit"></h3><small id="v-precio"></small></div><button id="v-cerrar" aria-label="Cerrar">&times;</button></div>
@@ -279,26 +364,27 @@ const C = (base, claro, oscuro) => ({ base, claro, oscuro });
 
 const CATS = [
   { id: "rangos", modo: "fullpvp", nombre: "Rangos", txt: "Rangos de la modalidad <b>FullPvP</b>: solo sirven en FullPvP. Son <b>permanentes</b> y se activan solos en unos segundos, aunque estés desconectado.", items: [
-    { id: 7831823, n: "VIP", p: 2.5, f: "escudo", c: C("#3cb35c", "#7ee39a", "#23743a"), v: ["Prefijo VIP en el chat y en el TAB", "Kit VIP cada 3 días (/kits): equipo Tier 4 y cheque de $2.000", "4 mochilas (/pv)"] },
-    { id: 7831826, n: "VIP+", p: 5, f: "escudo", c: C("#25a9cf", "#79dcf2", "#16708a"), v: ["Prefijo VIP+", "Kit VIP+ cada 3 días: equipo Tier 6 y cheque de $5.000", "5 mochilas (/pv)"] },
-    { id: 7839767, n: "Chamán", p: 8, f: "escudo", c: C("#2a9d64", "#6fd8a2", "#1a6340"), v: ["Prefijo Chamán", "Kit Chamán cada 3 días: equipo Tier 8 y cheque de $10.000", "6 mochilas (/pv)"] },
-    { id: 7839769, n: "Cazador", p: 12, f: "escudo", c: C("#d9802a", "#f6b36d", "#8f4f15"), v: ["Prefijo Cazador", "Kit Cazador cada 3 días: equipo Tier 9 y cheque de $12.500", "7 mochilas (/pv)", "Acceso a la Mina OP"] },
-    { id: 7839771, n: "Sombra", p: 15, f: "escudo", c: C("#6c55c9", "#a897f0", "#3f2f86"), v: ["Prefijo Sombra", "Kit Sombra cada 3 días: equipo Tier 10 y cheque de $15.000", "9 mochilas (/pv)", "Acceso a la Mina OP"] },
-    { id: 7831832, n: "Domi", p: 18, f: "escudo", c: C("#b547c9", "#e18cf0", "#742a83"), v: ["Prefijo Domi", "Kit Domi cada 3 días: equipo Tier 12 y cheque de $25.000", "14 mochilas (/pv)", "Acceso a la Mina OP"] },
-    { id: 7831834, n: "Domi+", p: 25, f: "corona", c: C("#f2b631", "#ffe08a", "#b47c0c"), v: ["Prefijo Domi+ (el rango más alto)", "Kit Domi+ cada 3 días: equipo Tier 13 y cheque de $40.000", "25 mochilas (/pv)", "Acceso a la Mina OP"] },
+    { id: 7831823, uno: 1, n: "VIP", p: 2.5, f: "escudo", c: C("#3cb35c", "#7ee39a", "#23743a"), v: ["Prefijo VIP en el chat y en el TAB", "Kit VIP cada 3 días (/kits): equipo Tier 4 y cheque de $2.000", "4 mochilas (/pv)"] },
+    { id: 7831826, uno: 1, n: "VIP+", p: 5, f: "escudo", c: C("#25a9cf", "#79dcf2", "#16708a"), v: ["Prefijo VIP+", "Kit VIP+ cada 3 días: equipo Tier 6 y cheque de $5.000", "5 mochilas (/pv)"] },
+    { id: 7839767, uno: 1, n: "Chamán", p: 8, f: "escudo", c: C("#2a9d64", "#6fd8a2", "#1a6340"), v: ["Prefijo Chamán", "Kit Chamán cada 3 días: equipo Tier 8 y cheque de $10.000", "6 mochilas (/pv)"] },
+    { id: 7839769, uno: 1, n: "Cazador", p: 12, f: "escudo", c: C("#d9802a", "#f6b36d", "#8f4f15"), v: ["Prefijo Cazador", "Kit Cazador cada 3 días: equipo Tier 9 y cheque de $12.500", "7 mochilas (/pv)", "Acceso a la Mina OP"] },
+    { id: 7839771, uno: 1, n: "Sombra", p: 15, f: "escudo", c: C("#6c55c9", "#a897f0", "#3f2f86"), v: ["Prefijo Sombra", "Kit Sombra cada 3 días: equipo Tier 10 y cheque de $15.000", "9 mochilas (/pv)", "Acceso a la Mina OP"] },
+    { id: 7831832, uno: 1, n: "Domi", p: 18, f: "escudo", c: C("#b547c9", "#e18cf0", "#742a83"), v: ["Prefijo Domi", "Kit Domi cada 3 días: equipo Tier 12 y cheque de $25.000", "14 mochilas (/pv)", "Acceso a la Mina OP"] },
+    { id: 7831834, uno: 1, n: "Domi+", p: 25, f: "corona", c: C("#f2b631", "#ffe08a", "#b47c0c"), v: ["Prefijo Domi+ (el rango más alto)", "Kit Domi+ cada 3 días: equipo Tier 13 y cheque de $40.000", "25 mochilas (/pv)", "Acceso a la Mina OP"] },
   ]},
-  { id: "llaves", modo: "fullpvp", nombre: "Llaves", txt: "Ábrelas en las crates del spawn de FullPvP. Si compras desconectado, te esperan guardadas.", items: [
+  { id: "llaves", modo: "fullpvp", nombre: "Llaves", txt: "Ábrelas en las crates del spawn de FullPvP. <b>Puedes comprar varias</b>: elige la cantidad en el carrito. Si compras desconectado, te esperan guardadas.", items: [
+    { id: 7872698, n: "Llave Navidad", p: 1, f: "llave", c: C("#2fb35a", "#8ff0ad", "#17693a"), v: ["1 llave de la Crate Navidad", "Piezas del Kit Grinch (muy difíciles de sacar)", "Equipo Tier 12 a Tier 14", "Boleto de $250.000"] },
     { id: 7839775, n: "Llave OP", p: 2, f: "llave", c: C("#f0c93a", "#fff0a0", "#a8860f"), v: ["1 llave de la Crate OP", "Equipo Tier 12 a Tier 15", "Cheques de $150.000, $250.000 y $400.000"] },
     { id: 7849697, n: "Llave Mega", p: 6, f: "llave", c: C("#a557f2", "#d4a8ff", "#6a2cab"), v: ["1 llave de la Crate Mega", "Equipo Tier 16 a Tier 18", "Cheques de $1.000.000, $1.500.000 y $2.500.000", "Premio especial: rango Domi+ permanente"] },
     { id: 7839780, n: "Llave Todo o Nada", p: 15, f: "llave", c: C("#e0413b", "#ff9a8f", "#93201c"), v: ["1 llave de la Crate Todo o Nada", "50%: rango Domi permanente", "50%: 1 Llave OP (premio de consuelo)"] },
   ]},
-  { id: "kits", modo: "fullpvp", nombre: "Kits", txt: "Kit completo de un tier: armadura, espada, hacha y pico. Te llega al entrar a FullPvP.", items: [
+  { id: "kits", modo: "fullpvp", nombre: "Kits", txt: "Kit completo de un tier: armadura, espada, hacha y pico. Te llega al entrar a FullPvP. Puedes comprar varios.", items: [
     { id: 7849699, n: "Kit Tier 15", p: 9, f: "peto", c: C("#4b8fe0", "#9cc6ff", "#24569a"), v: ["Casco, peto, pantalones y botas Tier 15", "Espada, hacha y pico Tier 15"] },
     { id: 7849701, n: "Kit Tier 16", p: 14, f: "peto", c: C("#d9475f", "#ff9aab", "#8e2235"), v: ["Casco, peto, pantalones y botas Tier 16", "Espada, hacha y pico Tier 16"] },
     { id: 7849703, n: "Kit Tier 17", p: 22, f: "peto", c: C("#e9952f", "#ffcb8a", "#9a5a12"), v: ["Casco, peto, pantalones y botas Tier 17", "Espada, hacha y pico Tier 17"] },
   ]},
   { id: "unban", modo: "general", nombre: "Unban", txt: "¿Te banearon? Con el unban se quita tu baneo y puedes volver a jugar.", items: [
-    { id: 7850009, n: "Unban", p: 10, f: "candado", c: C("#d9474b", "#ff9a8f", "#8e1f22"), v: ["Quita tu baneo (normal o temporal)", "Se aplica solo en unos segundos", "No sirve para baneos por estafa, contracargos o por dañar el servidor", "Si te vuelven a banear, hay que comprarlo otra vez"] },
+    { id: 7850009, uno: 1, n: "Unban", p: 10, f: "candado", c: C("#d9474b", "#ff9a8f", "#8e1f22"), v: ["Quita tu baneo (normal o temporal)", "Se aplica solo en unos segundos", "No sirve para baneos por estafa, contracargos o por dañar el servidor", "Si te vuelven a banear, hay que comprarlo otra vez"] },
   ]},
 ];
 for (const cat of CATS) for (const it of cat.items) it.img = pix(it.f, it.c);
@@ -315,15 +401,38 @@ const precio = n => "$" + (+n).toFixed(2);
 const todos = () => CATS.flatMap(c => c.items);
 const cabeza = (n, t) => `https://mc-heads.net/avatar/${encodeURIComponent(n.replace(/^\./, ""))}/${t}`;
 
+/* ---------- estado del carrito ---------- */
+// carrito = { idDelPaquete: cantidad }. Se guarda en este navegador.
+let carrito = {};
+try { carrito = JSON.parse(localStorage.getItem("domimc_carrito") || "{}") || {}; } catch (e) { carrito = {}; }
+const MAX = 50;                                   // máximo de cada producto por compra
+const tope = it => it.uno ? 1 : MAX;              // rangos y unban: solo 1
+function limpiarCarrito() {
+  for (const k of Object.keys(carrito)) {
+    const it = todos().find(x => x.id === +k), n = Math.floor(+carrito[k]);
+    if (!it || !(n > 0)) delete carrito[k]; else carrito[k] = Math.min(n, tope(it));
+  }
+}
+limpiarCarrito();
+const lineas = () => todos().filter(it => carrito[it.id] > 0).map(it => ({ it, n: carrito[it.id] }));
+const cuantos = () => lineas().reduce((a, l) => a + l.n, 0);
+const totalCarro = () => lineas().reduce((a, l) => a + l.it.p * l.n, 0);
+function guardarCarrito() { try { localStorage.setItem("domimc_carrito", JSON.stringify(carrito)); } catch (e) {} }
+
 /* ---------- vistas ---------- */
+/* botón de compra: "+ Añadir" o, si ya está en el carrito, los botones − cantidad + */
+function control(it) {
+  if (PRONTO) return `<button class="b-comprar b-pronto" disabled>Muy pronto</button>`;
+  const n = carrito[it.id] || 0;
+  if (!n) return `<button class="b-comprar" data-add="${it.id}">+ Añadir</button>`;
+  return `<div class="paso"><button class="menos" data-menos="${it.id}" aria-label="Quitar uno">−</button><span>${n}</span><button data-mas="${it.id}" ${n >= tope(it) ? "disabled" : ""} aria-label="Añadir uno">+</button></div>`;
+}
 function tarjeta(it) {
-  if (it.libre) return `<div class="prod"><img class="ico" src="${it.img}" alt=""><h3>${esc(it.n)}</h3>
-    <div class="precio">$3 – $50 <small>USD</small></div>
-    <div class="monto"><span>$</span><input type="number" min="3" max="50" step="1" value="5" id="monto-${it.id}" aria-label="Precio que eliges"></div>
-    <div class="botones"><button class="b-info" data-info="${it.id}" title="Ver qué incluye">i</button>${PRONTO ? `<button class="b-comprar b-pronto" disabled>Muy pronto</button>` : `<button class="b-comprar" data-comprar="${it.id}">+ Comprar</button>`}</div></div>`;
-  return `<div class="prod"><img class="ico" src="${it.img}" alt=""><h3>${esc(it.n)}</h3>
+  const n = carrito[it.id] || 0;
+  return `<div class="prod" data-prod="${it.id}"><img class="ico" src="${it.img}" alt=""><h3>${esc(it.n)}</h3>
     <div class="precio">${precio(it.p)} <small>USD</small></div>
-    <div class="botones"><button class="b-info" data-info="${it.id}" title="Ver qué incluye">i</button>${PRONTO ? `<button class="b-comprar b-pronto" disabled>Muy pronto</button>` : `<button class="b-comprar" data-comprar="${it.id}">+ Comprar</button>`}</div></div>`;
+    <div class="botones"><button class="b-info" data-info="${it.id}" title="Ver qué incluye">i</button>${control(it)}</div>
+    <div class="en-carro">${n ? (it.uno ? "✓ En tu carrito" : `✓ ${n} en tu carrito · ${precio(it.p * n)}`) : ""}</div></div>`;
 }
 let meta = null;
 function inicio() {
@@ -368,7 +477,12 @@ function marcar(id) {
   if (gen.length) h += `<div class="grupo">Toda la red</div>` + gen.map(enlace).join("");
   $("#cats").innerHTML = h;
 }
-function ruta() { const h = location.hash.slice(1); if (h === "gracias") { inicio(); gracias(); } else if (h) categoria(h); else inicio(); }
+function ruta() {
+  const h = location.hash.slice(1);
+  if (h === "gracias") { inicio(); gracias(); }
+  else if (h === "carrito") { inicio(); history.replaceState(null, "", location.pathname); setTimeout(abrirCarro, 50); }
+  else if (h) categoria(h); else inicio();
+}
 addEventListener("hashchange", () => { ruta(); if (innerWidth < 900) $("#vista").scrollIntoView({ behavior: "smooth" }); });
 ruta();
 $("#ir-cats").onclick = () => { if (location.hash && location.hash !== "#") location.hash = ""; setTimeout(() => $(".modos")?.scrollIntoView({ behavior: "smooth", block: "center" }), 50); };
@@ -378,7 +492,7 @@ fetch(`${API}/accounts/${TOKEN}/categories?includePackages=1`).then(r => r.json(
   const v = {}; for (const c of j.data || []) for (const p of c.packages || []) v[p.id] = p.total_price ?? p.base_price;
   let cambio = false;
   for (const it of todos()) if (v[it.id] != null && +v[it.id] !== it.p) { it.p = +v[it.id]; cambio = true; }
-  if (cambio && location.hash !== "#gracias") ruta();
+  if (cambio && location.hash !== "#gracias") { ruta(); pintarCarro(); }
 }).catch(() => {});
 let hayTop = false, recientes = [];
 function ponerTop(n, txt) {
@@ -427,7 +541,7 @@ function pintarCuenta() {
   $("#cuenta-cabeza").src = cabeza(usuario || "MHF_Question", 36);
 }
 pintarCuenta();
-$("#cuenta").onclick = () => abrirCompra(null);
+$("#cuenta").onclick = () => abrirCompra();
 
 /* ---------- ventanas ---------- */
 const abrir = () => $("#velo").classList.add("on");
@@ -437,19 +551,105 @@ $("#velo").onclick = e => { if (e.target.id === "velo") cerrar(); };
 addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
 
 document.addEventListener("click", e => {
-  const i = e.target.closest("[data-info]"), c = e.target.closest("[data-comprar]");
-  if (i) verInfo(todos().find(x => x.id === +i.dataset.info));
-  if (c) {
-    const it = todos().find(x => x.id === +c.dataset.comprar);
-    if (it.libre) {
-      const campo = document.getElementById("monto-" + it.id);
-      const m = Math.round(+(campo ? campo.value : 5));
-      if (!(m >= 3 && m <= 50)) { if (campo) { campo.focus(); campo.style.color = "var(--red)"; } return; }
-      it.cant = m;
-    }
-    abrirCompra(it);
-  }
+  const el = e.target.closest("[data-info],[data-add],[data-mas],[data-menos],[data-quitar]");
+  if (!el) return;
+  const d = el.dataset, id = +(d.info || d.add || d.mas || d.menos || d.quitar);
+  const it = todos().find(x => x.id === id); if (!it) return;
+  if (d.info) return verInfo(it);
+  if (d.add) { poner(it, (carrito[id] || 0) + 1); avisar(`✓ ${it.n} añadido al carrito`); if ($("#velo").classList.contains("on")) cerrar(); return; }
+  if (d.mas) return poner(it, (carrito[id] || 0) + 1);
+  if (d.menos) return poner(it, (carrito[id] || 0) - 1);
+  if (d.quitar) return poner(it, 0);
 });
+
+/* ---------- carrito ---------- */
+function poner(it, n) {
+  n = Math.max(0, Math.min(tope(it), n));
+  const antes = carrito[it.id] || 0;
+  if (it.uno && n > 0 && antes >= 1) avisar(`${it.n}: solo se puede comprar 1`);
+  if (n) carrito[it.id] = n; else delete carrito[it.id];
+  guardarCarrito(); pintarCarro();
+  if (n > antes) { $("#flota").classList.remove("salta"); void $("#flota").offsetWidth; $("#flota").classList.add("salta"); }
+}
+/* repinta todo lo que muestra el carrito: botones de las tarjetas, el botón flotante, el de arriba y el panel */
+function pintarCarro() {
+  for (const t of document.querySelectorAll("[data-prod]")) {
+    const it = todos().find(x => x.id === +t.dataset.prod); if (!it) continue;
+    const n = carrito[it.id] || 0;
+    t.querySelector(".botones").innerHTML = `<button class="b-info" data-info="${it.id}" title="Ver qué incluye">i</button>${control(it)}`;
+    t.querySelector(".en-carro").textContent = n ? (it.uno ? "✓ En tu carrito" : `✓ ${n} en tu carrito · ${precio(it.p * n)}`) : "";
+  }
+  const c = cuantos(), tot = totalCarro();
+  $("#num-arriba").textContent = c || ""; $("#num-flota").textContent = c || "";
+  $("#total-flota").textContent = c ? precio(tot) : "Carrito";
+  $("#flota").classList.toggle("vacio-c", !c);
+  $("#carro-cuenta").textContent = c === 1 ? "1 producto" : c + " productos";
+  if (!$("#carro").classList.contains("on")) return;
+  const ls = lineas();
+  if (!ls.length) {
+    $("#carro-lista").innerHTML = `<div class="carro-vacio"><svg width="56" height="56" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM1 2h3.3l.9 2H22l-3.6 8.2A2 2 0 0 1 16.6 13H8.1l-1 1.8V15h12v2H7a2 2 0 0 1-1.8-3l1.4-2.5L3 4H1z"/></svg><p><b>Tu carrito está vacío</b></p><p>Añade rangos, llaves o kits con el botón <b style="color:var(--green)">+ Añadir</b>.</p></div>`;
+    $("#carro-pie").innerHTML = `<button class="b-comprar" id="seguir">Ver la tienda</button>`;
+    $("#seguir").onclick = () => { cerrarCarro(); location.hash = "rangos"; };
+    return;
+  }
+  $("#carro-lista").innerHTML = ls.map(({ it, n }) => `<div class="linea"><img src="${it.img}" alt="">
+    <div><b>${esc(it.n)}</b><small>${precio(it.p)} c/u${it.uno ? " · máximo 1" : ""}</small><button class="quitar" data-quitar="${it.id}">Quitar</button></div>
+    <div class="der"><span class="sub-t">${precio(it.p * n)}</span>
+      <div class="paso"><button class="menos" data-menos="${it.id}" aria-label="Quitar uno">−</button><span>${n}</span><button data-mas="${it.id}" ${n >= tope(it) ? "disabled" : ""} aria-label="Añadir uno">+</button></div></div></div>`).join("");
+  // el pie (nombre + total) solo se arma una vez para no borrar lo que el jugador está escribiendo
+  if (!$("#pagar")) {
+    $("#carro-pie").innerHTML = `
+      <label for="cu">¿Para quién es? (nombre de Minecraft)</label>
+      <input id="cu" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Steve" value="${esc(usuario)}">
+      <div class="plat"><button type="button" id="cj">Java</button><button type="button" id="cb">Bedrock</button></div>
+      <p class="nota" id="cnota"></p>
+      <div class="total">Total <span id="ctotal"></span></div>
+      <p class="error" id="cerr"></p>
+      <button class="b-comprar" id="pagar">Ir a pagar</button>
+      <button class="vaciar" id="vaciar" type="button">Vaciar carrito</button>`;
+    const plat = () => { $("#cj").classList.toggle("on", !bedrock); $("#cb").classList.toggle("on", bedrock);
+      $("#cnota").textContent = bedrock ? "Bedrock: escribe tu nombre sin el punto, se lo ponemos solos." : "Escríbelo igual que en el juego (mayúsculas y minúsculas)."; };
+    $("#cj").onclick = () => { bedrock = false; plat(); }; $("#cb").onclick = () => { bedrock = true; plat(); }; plat();
+    $("#cu").onkeydown = e => { if (e.key === "Enter") pagar(); };
+    $("#pagar").onclick = pagar;
+    $("#vaciar").onclick = () => { if (confirm("¿Vaciar el carrito?")) { carrito = {}; guardarCarrito(); $("#carro-pie").innerHTML = ""; pintarCarro(); } };
+  }
+  $("#ctotal").textContent = precio(totalCarro()) + " USD";
+}
+function abrirCarro() { cerrar(); $("#carro").classList.add("on"); $("#velo-c").classList.add("on"); document.body.style.overflow = "hidden"; $("#carro-pie").innerHTML = ""; pintarCarro(); }
+function cerrarCarro() { $("#carro").classList.remove("on"); $("#velo-c").classList.remove("on"); document.body.style.overflow = ""; }
+$("#flota").onclick = abrirCarro; $("#carro-arriba").onclick = abrirCarro;
+$("#carro-cerrar").onclick = cerrarCarro; $("#velo-c").onclick = cerrarCarro;
+addEventListener("keydown", e => { if (e.key === "Escape") cerrarCarro(); });
+let tAviso;
+function avisar(t) { const a = $("#aviso-t"); a.textContent = t; a.classList.add("on"); clearTimeout(tAviso); tAviso = setTimeout(() => a.classList.remove("on"), 1800); }
+pintarCarro();
+
+async function pagar() {
+  const u = $("#cu").value.trim().replace(/^\./, "").replace(/ /g, "_");
+  if (!/^[A-Za-z0-9_]{3,16}$/.test(u)) { $("#cerr").textContent = "Escribe un nombre de Minecraft válido (3 a 16 letras, números o _)."; $("#cu").focus(); return; }
+  const ls = lineas(); if (!ls.length) return;
+  usuario = u;
+  try { localStorage.setItem("domimc_usuario", u); localStorage.setItem("domimc_bedrock", bedrock ? "1" : "0"); } catch (e) {}
+  pintarCuenta();
+  const b = $("#pagar"); b.disabled = true; b.textContent = "Abriendo el pago…"; $("#cerr").textContent = "";
+  try {
+    const aqui = location.href.split("#")[0];
+    const r = await fetch(`${API}/accounts/${TOKEN}/baskets`, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username: (bedrock ? "." : "") + u, complete_url: aqui + "#gracias", cancel_url: aqui + "#carrito", complete_auto_redirect: true }) });
+    const cesta = (await r.json()).data;
+    if (!cesta?.ident) throw "";
+    let link = cesta.links?.checkout;
+    for (const { it, n } of ls) {
+      const r2 = await fetch(`${API}/baskets/${cesta.ident}/packages`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ package_id: it.id, quantity: n }) });
+      const j = await r2.json().catch(() => ({}));
+      if (!r2.ok || !j.data) throw `No se pudo añadir "${it.n}". ${j.detail || j.message || ""}`.trim();
+      link = j.data.links?.checkout || link;
+    }
+    if (!link) throw "";
+    location.href = link;
+  } catch (e) { $("#cerr").textContent = (typeof e === "string" && e) || "No se pudo abrir el pago. Intenta otra vez en un momento."; b.disabled = false; b.textContent = "Ir a pagar"; }
+}
 
 function cabecera(it, sub) {
   $("#v-ico").src = it ? it.img : cabeza(usuario || "MHF_Question", 48);
@@ -457,46 +657,38 @@ function cabecera(it, sub) {
   $("#v-precio").textContent = sub;
 }
 function verInfo(it) {
-  cabecera(it, it.libre ? "$3 – $50 USD" : precio(it.p) + " USD");
-  $("#v-cuerpo").innerHTML = `<b>Incluye:</b><ul>${it.v.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` + (PRONTO ? `<button class="b-comprar b-pronto" disabled>Muy pronto</button>` : `<button class="b-comprar" data-comprar="${it.id}">+ Comprar</button>`);
+  cabecera(it, precio(it.p) + " USD" + (it.uno ? "" : " c/u"));
+  const n = carrito[it.id] || 0;
+  $("#v-cuerpo").innerHTML = `<b>Incluye:</b><ul>${it.v.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` + (PRONTO ? `<button class="b-comprar b-pronto" disabled>Muy pronto</button>`
+    : n >= tope(it) ? `<button class="b-comprar" onclick="abrirCarro()">✓ Ya está en tu carrito · Ver carrito</button>`
+    : `<button class="b-comprar" data-add="${it.id}">+ Añadir al carrito${n ? ` (tienes ${n})` : ""}</button>`);
   abrir();
 }
-function abrirCompra(it) {
-  cabecera(it, it ? precio(it.p * (it.libre ? it.cant : 1)) + " USD" : "Se guarda en este navegador");
+function abrirCompra() {
+  cabecera(null, "Se guarda en este navegador");
   $("#v-cuerpo").innerHTML = `
     <label for="u">Nombre de Minecraft</label>
     <input id="u" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Steve" value="${esc(usuario)}">
     <div class="plat"><button type="button" id="pj">Java</button><button type="button" id="pb">Bedrock</button></div>
     <p class="nota" id="nota"></p><p class="error" id="err"></p>
-    <button class="b-comprar" id="ok">${it ? "Ir a pagar" : "Guardar"}</button>`;
+    <button class="b-comprar" id="ok">Guardar</button>`;
   const plat = () => { $("#pj").classList.toggle("on", !bedrock); $("#pb").classList.toggle("on", bedrock);
     $("#nota").textContent = bedrock ? "Bedrock: escribe tu nombre sin el punto, se lo ponemos solos." : "Escríbelo igual que en el juego (mayúsculas y minúsculas)."; };
   $("#pj").onclick = () => { bedrock = false; plat(); }; $("#pb").onclick = () => { bedrock = true; plat(); }; plat();
   $("#u").onkeydown = e => { if (e.key === "Enter") $("#ok").click(); };
-  $("#ok").onclick = () => guardarYPagar(it);
+  $("#ok").onclick = guardarNombre;
   abrir(); setTimeout(() => $("#u").focus(), 50);
 }
-async function guardarYPagar(it) {
+function guardarNombre() {
   const u = $("#u").value.trim().replace(/^\./, "").replace(/ /g, "_");
   if (!/^[A-Za-z0-9_]{3,16}$/.test(u)) { $("#err").textContent = "Escribe un nombre válido (3 a 16 letras, números o _)."; return; }
   usuario = u;
   try { localStorage.setItem("domimc_usuario", u); localStorage.setItem("domimc_bedrock", bedrock ? "1" : "0"); } catch (e) {}
-  pintarCuenta();
-  if (!it) { cerrar(); return; }
-  const b = $("#ok"); b.disabled = true; b.textContent = "Abriendo el pago…"; $("#err").textContent = "";
-  try {
-    const aqui = location.href.split("#")[0];
-    const r = await fetch(`${API}/accounts/${TOKEN}/baskets`, { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username: (bedrock ? "." : "") + u, complete_url: aqui + "#gracias", cancel_url: aqui + "#" + (CATS.find(c => c.items.includes(it))?.id || ""), complete_auto_redirect: true }) });
-    const cesta = (await r.json()).data;
-    if (!cesta?.ident) throw 0;
-    const r2 = await fetch(`${API}/baskets/${cesta.ident}/packages`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ package_id: it.id, quantity: it.libre ? it.cant : 1 }) });
-    const link = (await r2.json()).data?.links?.checkout || cesta.links?.checkout;
-    if (!link) throw 0;
-    location.href = link;
-  } catch (e) { $("#err").textContent = "No se pudo abrir el pago. Intenta otra vez en un momento."; b.disabled = false; b.textContent = "Ir a pagar"; }
+  pintarCuenta(); cerrar();
+  if ($("#cu")) { $("#cu").value = u; }
 }
 function gracias() {
+  carrito = {}; guardarCarrito(); pintarCarro();   // ya se pagó: el carrito queda vacío
   $("#v-ico").src = pix("corona", C("#f2b631", "#ffe08a", "#b47c0c"));
   $("#v-tit").textContent = "¡Gracias por tu compra!"; $("#v-precio").textContent = "";
   $("#v-cuerpo").innerHTML = `<p>En unos segundos te llega al servidor. Si no te llega, abre un ticket en el <a href="https://discord.gg/9CbNtsRUb7" target="_blank" rel="noopener">Discord</a>.</p><button class="b-comprar" onclick="location.hash=''">Seguir comprando</button>`;
