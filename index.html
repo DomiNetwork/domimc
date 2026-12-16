@@ -352,10 +352,11 @@ const DIB = {
   llave: ["................","................","..####..........",".#aaab#.........","#ab..bd#........","#a....d#########","#a....bbbbbbbbbd","#ab..bd#####b#d#",".#bbbd#....#b#d#","..####.....###.#","................","................","................","................","................","................"],
   candado: ["................","....######......","...#dddddd#.....","..#d#....#d#....","..#d#....#d#....","..#d#....#d#....",".############...",".#aaaaaaaaaa#...",".#abbbbbbbbd#...",".#abbb##bbbd#...",".#abbb##bbbd#...",".#abbbb#bbbd#...",".#abbbbbbbbd#...",".#dddddddddd#...",".############...","................"].map(r=>"  "+r.slice(0,14)),
   esmeralda: ["................",".....######.....","....#cccaab#....","...#ccabbbbd#...","..#cabbbbbbbd#..",".#cabbbbbbbbbd#.",".#abbbbbbbbbbd#.",".#abbbbbbbbbdd#.",".#abbbbbbbbbdd#.","..#bbbbbbbbdd#..","...#bbbbbbdd#...","....#bbbbdd#....",".....#bddd#.....","......####......","................","................"],
+  pico: ["................","....#######.....","...#aaaaaab#....","....####bbbd#...",".......#gbbbd#..","......#gh#bbd#..",".....#gh#.#bd#..","....#gh#..#bd#..","...#gh#...#bd#..","..#gh#.....#d#..",".#gh#......##...","#gh#............","#h#.............",".#..............","................","................"],
   peto: ["................","..###......###..",".#aab#....#baa#.","#aabbb####bbbaa#","#abbbbbbbbbbbba#","#abbbbbbbbbbbbd#",".##bbbbbbbbbb##.","..#bbbbccbbbb#..","..#bbbbbbbbbb#..","..#bbbbbbbbbb#..","..#bbbbbbbbbb#..","..#dbbbbbbbbd#..","..############..","................","................","................"],
 };
 function pix(forma, c) {
-  const col = { "#": "#15121a", a: c.claro, b: c.base, c: "#ffffff", d: c.oscuro, e: "#3fdcff", f: "#e5484d" };
+  const col = { "#": "#15121a", a: c.claro, b: c.base, c: "#ffffff", d: c.oscuro, e: "#3fdcff", f: "#e5484d", g: "#a0703c", h: "#6b4423" };
   let r = "";
   DIB[forma].forEach((fila, y) => [...fila].forEach((ch, x) => { if (col[ch]) r += `<rect x="${x}" y="${y}" width="1" height="1" fill="${col[ch]}"/>`; }));
   return "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">${r}</svg>`);
@@ -382,6 +383,7 @@ const CATS = [
     { id: 7849699, n: "Kit Tier 15", p: 9, f: "peto", c: C("#4b8fe0", "#9cc6ff", "#24569a"), v: ["Casco, peto, pantalones y botas Tier 15", "Espada, hacha y pico Tier 15"] },
     { id: 7849701, n: "Kit Tier 16", p: 14, f: "peto", c: C("#d9475f", "#ff9aab", "#8e2235"), v: ["Casco, peto, pantalones y botas Tier 16", "Espada, hacha y pico Tier 16"] },
     { id: 7849703, n: "Kit Tier 17", p: 22, f: "peto", c: C("#e9952f", "#ffcb8a", "#9a5a12"), v: ["Casco, peto, pantalones y botas Tier 17", "Espada, hacha y pico Tier 17"] },
+    { id: 7883836, n: "Pico 3x3", p: 20, f: "pico", c: C("#ffb300", "#ffe08a", "#a86a00"), v: ["Pica un cuadrado de 3x3 bloques de una vez", "Eficiencia 120 y Fortuna 16", "Irrompible", "En las minas paga cada bloque"] },
   ]},
   { id: "unban", modo: "general", nombre: "Unban", txt: "¿Te banearon? Con el unban se quita tu baneo y puedes volver a jugar.", items: [
     { id: 7850009, uno: 1, n: "Unban", p: 10, f: "candado", c: C("#d9474b", "#ff9a8f", "#8e1f22"), v: ["Quita tu baneo (normal o temporal)", "Se aplica solo en unos segundos", "No sirve para baneos por estafa, contracargos o por dañar el servidor", "Si te vuelven a banear, hay que comprarlo otra vez"] },
