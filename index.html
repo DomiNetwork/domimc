@@ -132,6 +132,7 @@ header { position: relative; padding: 18px 0 26px;
 .prod h3 { margin: 12px 0 4px; font-size: 15px; font-weight: 700; }
 .prod .precio { font-size: 14px; font-weight: 800; color: var(--gold); }
 .prod .oferta { background: #e5484d; color: #fff; font-size: 11px; font-weight: 800; border-radius: 4px; padding: 2px 7px; margin-bottom: 4px; }
+.prod .ahorro { color: #4ade80; font-size: 11px; font-weight: 800; margin-top: 2px; }
 .prod .antes { color: var(--dim); font-size: 12px; font-weight: 700; text-decoration: line-through; }
 .prod .precio small { color: var(--dim); font-weight: 700; font-size: 11px; }
 .botones { display: flex; gap: 6px; margin-top: 12px; width: 100%; }
@@ -373,7 +374,7 @@ const CATS = [
     { id: 7839769, uno: 1, n: "Cazador", p: 12, f: "escudo", c: C("#d9802a", "#f6b36d", "#8f4f15"), v: ["Prefijo Cazador", "Kit Cazador cada 3 días: equipo Tier 9 y cheque de $12.500", "7 mochilas (/pv)", "Acceso a la Mina OP"] },
     { id: 7839771, uno: 1, n: "Sombra", p: 15, f: "escudo", c: C("#6c55c9", "#a897f0", "#3f2f86"), v: ["Prefijo Sombra", "Kit Sombra cada 3 días: equipo Tier 10 y cheque de $15.000", "9 mochilas (/pv)", "Acceso a la Mina OP"] },
     { id: 7831832, uno: 1, n: "Domi", p: 32.4, f: "escudo", c: C("#b547c9", "#e18cf0", "#742a83"), v: ["Prefijo Domi", "Kit Domi cada 3 días: equipo Tier 12 y cheque de $25.000", "14 mochilas (/pv)", "Acceso a la Mina OP"] },
-    { id: 7831834, uno: 1, n: "Domi+", p: 45, f: "corona", c: C("#f2b631", "#ffe08a", "#b47c0c"), v: ["Prefijo Domi+ (el rango más alto)", "Kit Domi+ cada 3 días: equipo Tier 13 y cheque de $40.000", "25 mochilas (/pv)", "Acceso a la Mina OP"] },
+    { id: 7831834, uno: 1, n: "Domi+", p: 22.5, antes: 45, oferta: "-50% Navidad", f: "corona", c: C("#f2b631", "#ffe08a", "#b47c0c"), v: ["Prefijo Domi+ (el rango más alto)", "Kit Domi+ cada 3 días: equipo Tier 13 y cheque de $40.000", "25 mochilas (/pv)", "Acceso a la Mina OP"] },
   ]},
   { id: "llaves", modo: "fullpvp", nombre: "Llaves", txt: "Ábrelas en las crates del spawn de FullPvP. <b>Puedes comprar varias</b>: elige la cantidad en el carrito. Si compras desconectado, te esperan guardadas.", items: [
     { id: 7872698, n: "Llave Navidad", p: 1, f: "llave", c: C("#2fb35a", "#8ff0ad", "#17693a"), v: ["1 llave de la Crate Navidad", "Piezas del Kit Grinch (muy difíciles de sacar)", "Equipo Tier 12 a Tier 14", "Boleto de $250.000"] },
@@ -382,9 +383,9 @@ const CATS = [
     { id: 7839780, n: "Llave Todo o Nada", p: 15, f: "llave", c: C("#e0413b", "#ff9a8f", "#93201c"), v: ["1 llave de la Crate Todo o Nada", "50%: rango Domi permanente", "50%: 1 Llave OP (premio de consuelo)"] },
   ]},
   { id: "kits", modo: "fullpvp", nombre: "Kits", txt: "Kit completo de un tier: armadura, espada, hacha y pico. Te llega al entrar a FullPvP. Puedes comprar varios.", items: [
-    { id: 7849699, n: "Kit Tier 15", p: 16.2, f: "peto", c: C("#4b8fe0", "#9cc6ff", "#24569a"), v: ["Casco, peto, pantalones y botas Tier 15", "Espada, hacha y pico Tier 15"] },
-    { id: 7849701, n: "Kit Tier 16", p: 25.2, f: "peto", c: C("#d9475f", "#ff9aab", "#8e2235"), v: ["Casco, peto, pantalones y botas Tier 16", "Espada, hacha y pico Tier 16"] },
-    { id: 7849703, n: "Kit Tier 17", p: 39.6, f: "peto", c: C("#e9952f", "#ffcb8a", "#9a5a12"), v: ["Casco, peto, pantalones y botas Tier 17", "Espada, hacha y pico Tier 17"] },
+    { id: 7849699, n: "Kit Tier 15", p: 8.1, antes: 16.2, oferta: "-50% Navidad", f: "peto", c: C("#4b8fe0", "#9cc6ff", "#24569a"), v: ["Casco, peto, pantalones y botas Tier 15", "Espada, hacha y pico Tier 15"] },
+    { id: 7849701, n: "Kit Tier 16", p: 12.6, antes: 25.2, oferta: "-50% Navidad", f: "peto", c: C("#d9475f", "#ff9aab", "#8e2235"), v: ["Casco, peto, pantalones y botas Tier 16", "Espada, hacha y pico Tier 16"] },
+    { id: 7849703, n: "Kit Tier 17", p: 19.8, antes: 39.6, oferta: "-50% Navidad", f: "peto", c: C("#e9952f", "#ffcb8a", "#9a5a12"), v: ["Casco, peto, pantalones y botas Tier 17", "Espada, hacha y pico Tier 17"] },
     { id: 7883836, n: "Pico 3x3", p: 13, antes: 26, oferta: "-50% Navidad", f: "pico", c: C("#ffb300", "#ffe08a", "#a86a00"), v: ["Pica un cuadrado de 3x3 bloques de una vez", "Eficiencia 120 y Fortuna 16", "Irrompible", "En las minas paga cada bloque"] },
   ]},
   { id: "unban", modo: "general", nombre: "Unban", txt: "¿Te banearon? Con el unban se quita tu baneo y puedes volver a jugar.", items: [
@@ -434,7 +435,7 @@ function control(it) {
 function tarjeta(it) {
   const n = carrito[it.id] || 0;
   return `<div class="prod" data-prod="${it.id}"><img class="ico" src="${it.img}" alt=""><h3>${esc(it.n)}</h3>
-    ${it.antes > it.p ? `<div class="oferta">${esc(it.oferta || "Oferta")}</div><div class="antes">${precio(it.antes)}</div>` : ""}<div class="precio">${precio(it.p)} <small>USD</small></div>
+    ${it.antes > it.p ? `<div class="oferta">${esc(it.oferta || `-${Math.round(100 - it.p / it.antes * 100)}%`)}</div><div class="antes">${precio(it.antes)}</div>` : ""}<div class="precio">${precio(it.p)} <small>USD</small></div>${it.antes > it.p ? `<div class="ahorro">Ahorras ${precio(it.antes - it.p)}</div>` : ""}
     <div class="botones"><button class="b-info" data-info="${it.id}" title="Ver qué incluye">i</button>${control(it)}</div>
     <div class="en-carro">${n ? (it.uno ? "✓ En tu carrito" : `✓ ${n} en tu carrito · ${precio(it.p * n)}`) : ""}</div></div>`;
 }
@@ -662,7 +663,7 @@ function cabecera(it, sub) {
   $("#v-precio").textContent = sub;
 }
 function verInfo(it) {
-  cabecera(it, precio(it.p) + " USD" + (it.uno ? "" : " c/u"));
+  cabecera(it, (it.antes > it.p ? `Antes ${precio(it.antes)} · Ahora ` : "") + precio(it.p) + " USD" + (it.uno ? "" : " c/u") + (it.antes > it.p ? ` · Ahorras ${precio(it.antes - it.p)}` : ""));
   const n = carrito[it.id] || 0;
   $("#v-cuerpo").innerHTML = `<b>Incluye:</b><ul>${it.v.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` + (PRONTO ? `<button class="b-comprar b-pronto" disabled>Muy pronto</button>`
     : n >= tope(it) ? `<button class="b-comprar" onclick="abrirCarro()">✓ Ya está en tu carrito · Ver carrito</button>`
