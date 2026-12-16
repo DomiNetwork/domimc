@@ -368,28 +368,28 @@ const C = (base, claro, oscuro) => ({ base, claro, oscuro });
 
 const CATS = [
   { id: "rangos", modo: "fullpvp", nombre: "Rangos", txt: "Rangos de la modalidad <b>FullPvP</b>: solo sirven en FullPvP. Son <b>permanentes</b> y se activan solos en unos segundos, aunque estés desconectado.", items: [
-    { id: 7831823, uno: 1, n: "VIP", p: 2.5, f: "escudo", c: C("#3cb35c", "#7ee39a", "#23743a"), v: ["Prefijo VIP en el chat y en el TAB", "Kit VIP cada 3 días (/kits): equipo Tier 4 y cheque de $2.000", "4 mochilas (/pv)"] },
-    { id: 7831826, uno: 1, n: "VIP+", p: 5, f: "escudo", c: C("#25a9cf", "#79dcf2", "#16708a"), v: ["Prefijo VIP+", "Kit VIP+ cada 3 días: equipo Tier 6 y cheque de $5.000", "5 mochilas (/pv)"] },
-    { id: 7839767, uno: 1, n: "Chamán", p: 8, f: "escudo", c: C("#2a9d64", "#6fd8a2", "#1a6340"), v: ["Prefijo Chamán", "Kit Chamán cada 3 días: equipo Tier 8 y cheque de $10.000", "6 mochilas (/pv)"] },
-    { id: 7839769, uno: 1, n: "Cazador", p: 12, f: "escudo", c: C("#d9802a", "#f6b36d", "#8f4f15"), v: ["Prefijo Cazador", "Kit Cazador cada 3 días: equipo Tier 9 y cheque de $12.500", "7 mochilas (/pv)", "Acceso a la Mina OP"] },
-    { id: 7839771, uno: 1, n: "Sombra", p: 15, f: "escudo", c: C("#6c55c9", "#a897f0", "#3f2f86"), v: ["Prefijo Sombra", "Kit Sombra cada 3 días: equipo Tier 10 y cheque de $15.000", "9 mochilas (/pv)", "Acceso a la Mina OP"] },
-    { id: 7831832, uno: 1, n: "Domi", p: 32.4, f: "escudo", c: C("#b547c9", "#e18cf0", "#742a83"), v: ["Prefijo Domi", "Kit Domi cada 3 días: equipo Tier 12 y cheque de $25.000", "14 mochilas (/pv)", "Acceso a la Mina OP"] },
-    { id: 7831834, uno: 1, n: "Domi+", p: 22.5, antes: 45, oferta: "-50% Navidad", f: "corona", c: C("#f2b631", "#ffe08a", "#b47c0c"), v: ["Prefijo Domi+ (el rango más alto)", "Kit Domi+ cada 3 días: equipo Tier 13 y cheque de $40.000", "25 mochilas (/pv)", "Acceso a la Mina OP"] },
+    { id: 7831823, uno: 1, n: "VIP", p: 3.25, f: "escudo", c: C("#3cb35c", "#7ee39a", "#23743a"), v: ["Prefijo VIP en el chat y en el TAB", "Kit VIP cada 3 días (/kits): equipo Tier 4 y cheque de $2.000", "4 mochilas (/pv)"] },
+    { id: 7831826, uno: 1, n: "VIP+", p: 6.5, f: "escudo", c: C("#25a9cf", "#79dcf2", "#16708a"), v: ["Prefijo VIP+", "Kit VIP+ cada 3 días: equipo Tier 6 y cheque de $5.000", "5 mochilas (/pv)"] },
+    { id: 7839767, uno: 1, n: "Chamán", p: 10.4, f: "escudo", c: C("#2a9d64", "#6fd8a2", "#1a6340"), v: ["Prefijo Chamán", "Kit Chamán cada 3 días: equipo Tier 8 y cheque de $10.000", "6 mochilas (/pv)"] },
+    { id: 7839769, uno: 1, n: "Cazador", p: 15.6, f: "escudo", c: C("#d9802a", "#f6b36d", "#8f4f15"), v: ["Prefijo Cazador", "Kit Cazador cada 3 días: equipo Tier 9 y cheque de $12.500", "7 mochilas (/pv)", "Acceso a la Mina OP"] },
+    { id: 7839771, uno: 1, n: "Sombra", p: 19.5, f: "escudo", c: C("#6c55c9", "#a897f0", "#3f2f86"), v: ["Prefijo Sombra", "Kit Sombra cada 3 días: equipo Tier 10 y cheque de $15.000", "9 mochilas (/pv)", "Acceso a la Mina OP"] },
+    { id: 7831832, uno: 1, n: "Domi", p: 42.12, f: "escudo", c: C("#b547c9", "#e18cf0", "#742a83"), v: ["Prefijo Domi", "Kit Domi cada 3 días: equipo Tier 12 y cheque de $25.000", "14 mochilas (/pv)", "Acceso a la Mina OP"] },
+    { id: 7831834, uno: 1, n: "Domi+", p: 29.25, antes: 58.5, oferta: "-50% Navidad", f: "corona", c: C("#f2b631", "#ffe08a", "#b47c0c"), v: ["Prefijo Domi+ (el rango más alto)", "Kit Domi+ cada 3 días: equipo Tier 13 y cheque de $40.000", "25 mochilas (/pv)", "Acceso a la Mina OP"] },
   ]},
   { id: "llaves", modo: "fullpvp", nombre: "Llaves", txt: "Ábrelas en las crates del spawn de FullPvP. <b>Puedes comprar varias</b>: elige la cantidad en el carrito. Si compras desconectado, te esperan guardadas.", items: [
-    { id: 7872698, n: "Llave Navidad", p: 1, f: "llave", c: C("#2fb35a", "#8ff0ad", "#17693a"), v: ["1 llave de la Crate Navidad", "Piezas del Kit Grinch (muy difíciles de sacar)", "Equipo Tier 12 a Tier 14", "Boleto de $250.000"] },
-    { id: 7839775, n: "Llave OP", p: 2, f: "llave", c: C("#f0c93a", "#fff0a0", "#a8860f"), v: ["1 llave de la Crate OP", "Equipo Tier 12 a Tier 15", "Cheques de $150.000, $250.000 y $400.000"] },
-    { id: 7849697, n: "Llave Mega", p: 6, f: "llave", c: C("#a557f2", "#d4a8ff", "#6a2cab"), v: ["1 llave de la Crate Mega", "Equipo Tier 16 a Tier 18", "Cheques de $1.000.000, $1.500.000 y $2.500.000", "Premio especial: rango Domi+ permanente"] },
-    { id: 7839780, n: "Llave Todo o Nada", p: 15, f: "llave", c: C("#e0413b", "#ff9a8f", "#93201c"), v: ["1 llave de la Crate Todo o Nada", "50%: rango Domi permanente", "50%: 1 Llave OP (premio de consuelo)"] },
+    { id: 7872698, n: "Llave Navidad", p: 1.3, f: "llave", c: C("#2fb35a", "#8ff0ad", "#17693a"), v: ["1 llave de la Crate Navidad", "Piezas del Kit Grinch (muy difíciles de sacar)", "Equipo Tier 12 a Tier 14", "Boleto de $250.000"] },
+    { id: 7839775, n: "Llave OP", p: 2.6, f: "llave", c: C("#f0c93a", "#fff0a0", "#a8860f"), v: ["1 llave de la Crate OP", "Equipo Tier 12 a Tier 15", "Cheques de $150.000, $250.000 y $400.000"] },
+    { id: 7849697, n: "Llave Mega", p: 7.8, f: "llave", c: C("#a557f2", "#d4a8ff", "#6a2cab"), v: ["1 llave de la Crate Mega", "Equipo Tier 16 a Tier 18", "Cheques de $1.000.000, $1.500.000 y $2.500.000", "Premio especial: rango Domi+ permanente"] },
+    { id: 7839780, n: "Llave Todo o Nada", p: 19.5, f: "llave", c: C("#e0413b", "#ff9a8f", "#93201c"), v: ["1 llave de la Crate Todo o Nada", "50%: rango Domi permanente", "50%: 1 Llave OP (premio de consuelo)"] },
   ]},
   { id: "kits", modo: "fullpvp", nombre: "Kits", txt: "Kit completo de un tier: armadura, espada, hacha y pico. Te llega al entrar a FullPvP. Puedes comprar varios.", items: [
-    { id: 7849699, n: "Kit Tier 15", p: 8.1, antes: 16.2, oferta: "-50% Navidad", f: "peto", c: C("#4b8fe0", "#9cc6ff", "#24569a"), v: ["Casco, peto, pantalones y botas Tier 15", "Espada, hacha y pico Tier 15"] },
-    { id: 7849701, n: "Kit Tier 16", p: 12.6, antes: 25.2, oferta: "-50% Navidad", f: "peto", c: C("#d9475f", "#ff9aab", "#8e2235"), v: ["Casco, peto, pantalones y botas Tier 16", "Espada, hacha y pico Tier 16"] },
-    { id: 7849703, n: "Kit Tier 17", p: 19.8, antes: 39.6, oferta: "-50% Navidad", f: "peto", c: C("#e9952f", "#ffcb8a", "#9a5a12"), v: ["Casco, peto, pantalones y botas Tier 17", "Espada, hacha y pico Tier 17"] },
-    { id: 7883836, n: "Pico 3x3", p: 13, antes: 26, oferta: "-50% Navidad", f: "pico", c: C("#ffb300", "#ffe08a", "#a86a00"), v: ["Pica un cuadrado de 3x3 bloques de una vez", "Eficiencia 120 y Fortuna 16", "Irrompible", "En las minas paga cada bloque"] },
+    { id: 7849699, n: "Kit Tier 15", p: 10.53, antes: 21.06, oferta: "-50% Navidad", f: "peto", c: C("#4b8fe0", "#9cc6ff", "#24569a"), v: ["Casco, peto, pantalones y botas Tier 15", "Espada, hacha y pico Tier 15"] },
+    { id: 7849701, n: "Kit Tier 16", p: 16.38, antes: 32.76, oferta: "-50% Navidad", f: "peto", c: C("#d9475f", "#ff9aab", "#8e2235"), v: ["Casco, peto, pantalones y botas Tier 16", "Espada, hacha y pico Tier 16"] },
+    { id: 7849703, n: "Kit Tier 17", p: 25.74, antes: 51.48, oferta: "-50% Navidad", f: "peto", c: C("#e9952f", "#ffcb8a", "#9a5a12"), v: ["Casco, peto, pantalones y botas Tier 17", "Espada, hacha y pico Tier 17"] },
+    { id: 7883836, n: "Pico 3x3", p: 16.9, antes: 33.8, oferta: "-50% Navidad", f: "pico", c: C("#ffb300", "#ffe08a", "#a86a00"), v: ["Pica un cuadrado de 3x3 bloques de una vez", "Eficiencia 120 y Fortuna 16", "Irrompible", "En las minas paga cada bloque"] },
   ]},
   { id: "unban", modo: "general", nombre: "Unban", txt: "¿Te banearon? Con el unban se quita tu baneo y puedes volver a jugar.", items: [
-    { id: 7850009, uno: 1, n: "Unban", p: 10, f: "candado", c: C("#d9474b", "#ff9a8f", "#8e1f22"), v: ["Quita tu baneo (normal o temporal)", "Se aplica solo en unos segundos", "No sirve para baneos por estafa, contracargos o por dañar el servidor", "Si te vuelven a banear, hay que comprarlo otra vez"] },
+    { id: 7850009, uno: 1, n: "Unban", p: 13, f: "candado", c: C("#d9474b", "#ff9a8f", "#8e1f22"), v: ["Quita tu baneo (normal o temporal)", "Se aplica solo en unos segundos", "No sirve para baneos por estafa, contracargos o por dañar el servidor", "Si te vuelven a banear, hay que comprarlo otra vez"] },
   ]},
 ];
 for (const cat of CATS) for (const it of cat.items) it.img = pix(it.f, it.c);
