@@ -388,7 +388,6 @@ const CATS = [
   { id: "kits", modo: "fullpvp", nombre: "Kits", txt: "Kit completo de un tier: armadura, espada, hacha y pico. Te llega al entrar a FullPvP. Puedes comprar varios.", items: [
     { id: 7849699, n: "Kit Tier 15", p: 20.53, antes: 41.06, oferta: "-50% Navidad", f: "peto", c: C("#4b8fe0", "#9cc6ff", "#24569a"), v: ["Casco, peto, pantalones y botas Tier 15", "Espada, hacha y pico Tier 15"] },
     { id: 7849701, n: "Kit Tier 16", p: 26.38, antes: 52.76, oferta: "-50% Navidad", f: "peto", c: C("#d9475f", "#ff9aab", "#8e2235"), v: ["Casco, peto, pantalones y botas Tier 16", "Espada, hacha y pico Tier 16"] },
-    { id: 7883836, n: "Pico 3x3", p: 25.9, antes: 51.8, oferta: "-50% Navidad", f: "pico", c: C("#ffb300", "#ffe08a", "#a86a00"), v: ["Pica un cuadrado de 3x3 bloques de una vez", "Eficiencia 120 y Fortuna 16", "Irrompible", "En las minas te da cada bloque al inventario"] },
   ]},
   { id: "unban", modo: "general", nombre: "Unban", txt: "¿Te banearon? Con el unban se quita tu baneo y puedes volver a jugar.", items: [
     { id: 7850009, uno: 1, n: "Unban", p: 13, f: "candado", c: C("#d9474b", "#ff9a8f", "#8e1f22"), v: ["Quita tu baneo (normal o temporal)", "Se aplica solo en unos segundos", "No sirve para baneos por estafa, contracargos o por dañar el servidor", "Si te vuelven a banear, hay que comprarlo otra vez"] },
@@ -459,7 +458,7 @@ function inicio() {
       ? `<a class="modo activo" href="#rangos"><b>${m.n}</b><small>${m.txt}</small><em>Ver tienda</em></a>`
       : `<div class="modo"><b>${m.n}</b><small>${m.txt}</small><em>Próximamente</em></div>`).join("")}</div>
     <div class="sub">Lo más comprado</div>
-    <div class="destacados">${[7831834, 7849697, 7883836].map(id => tarjeta(todos().find(i => i.id === id))).join("")}</div>
+    <div class="destacados">${[7831834, 7849697, 7849701].map(id => tarjeta(todos().find(i => i.id === id))).join("")}</div>
     <div class="sub">Métodos de pago</div>
     <div class="pagos"><span>VISA</span><span>Mastercard</span><span>PayPal</span><span>Google Pay</span><span>Apple Pay</span><span>Paysafecard</span><span>y más</span></div>
     <div class="aviso"><b>¿Dudas antes de comprar?</b> Entra a nuestro <a href="https://discord.gg/ak49tdD8dq" target="_blank" rel="noopener">Discord</a> y abre un ticket.</div>`;
