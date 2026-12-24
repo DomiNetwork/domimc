@@ -380,6 +380,14 @@ const CATS = [
     { id: 7831832, uno: 1, n: "Domi", p: 16.06, antes: 42.12, f: "escudo", c: C("#b547c9", "#e18cf0", "#742a83"), v: ["Todo lo del Sombra", "Prefijo Domi", "Kit Domi cada 3 días: equipo Tier 12 y 5 Monedas Comprimidas", "15 mochilas grandes (/pv)"] },
     { id: 7831834, uno: 1, n: "Domi+", p: 24.25, antes: 58.5, f: "corona", c: C("#f2b631", "#ffe08a", "#b47c0c"), v: ["Todo lo del Domi (el rango más alto)", "Prefijo Domi+", "Kit Domi+ cada 3 días: equipo Tier 13 y 8 Monedas Comprimidas", "Mochilas ilimitadas (/pv, hasta 1000)", "/heal, /invsee, /back al morir y /skull"] },
   ]},
+  { id: "mejoras", modo: "fullpvp", nombre: "Mejoras de rango", oculta: 1, txt: "¿Ya tienes un rango? <b>Paga solo la diferencia</b> para subir al siguiente. Necesitas tener el rango anterior <b>permanente</b>. Para subir varios rangos, añade todas las mejoras seguidas (ejemplo: de Sombra a Domi+ = Sombra → Domi y Domi → Domi+). Si te falta el rango anterior, la mejora se guarda y se activa sola cuando lo tengas.", items: [
+    { id: 7905017, uno: 1, n: "VIP → VIP+", p: 1.63, antes: 3.25, f: "escudo", c: C("#25a9cf", "#79dcf2", "#16708a"), v: ["Necesitas: VIP permanente", "Recibes: VIP+ permanente", "Pagas solo la diferencia"] },
+    { id: 7905015, uno: 1, n: "VIP+ → Chamán", p: 1.95, antes: 3.9, f: "escudo", c: C("#2a9d64", "#6fd8a2", "#1a6340"), v: ["Necesitas: VIP+ permanente", "Recibes: Chamán permanente", "Pagas solo la diferencia"] },
+    { id: 7905013, uno: 1, n: "Chamán → Cazador", p: 2.6, antes: 5.2, f: "escudo", c: C("#d9802a", "#f6b36d", "#8f4f15"), v: ["Necesitas: Chamán permanente", "Recibes: Cazador permanente", "Pagas solo la diferencia"] },
+    { id: 7905011, uno: 1, n: "Cazador → Sombra", p: 1.95, antes: 3.9, f: "escudo", c: C("#6c55c9", "#a897f0", "#3f2f86"), v: ["Necesitas: Cazador permanente", "Recibes: Sombra permanente", "Pagas solo la diferencia"] },
+    { id: 7905009, uno: 1, n: "Sombra → Domi", p: 6.31, antes: 22.62, f: "escudo", c: C("#b547c9", "#e18cf0", "#742a83"), v: ["Necesitas: Sombra permanente", "Recibes: Domi permanente", "Pagas solo la diferencia"] },
+    { id: 7905008, uno: 1, n: "Domi → Domi+", p: 8.19, antes: 16.38, f: "escudo", c: C("#f2b631", "#ffe08a", "#b47c0c"), v: ["Necesitas: Domi permanente", "Recibes: Domi+ permanente", "Pagas solo la diferencia"] },
+  ]},
   { id: "llaves", modo: "fullpvp", nombre: "Llaves", txt: "Ábrelas en las crates del spawn de FullPvP. <b>Puedes comprar varias</b>: elige la cantidad en el carrito. Si compras desconectado, te esperan guardadas.", items: [
     { id: 7839775, n: "Llave OP", p: 1.3, antes: 2.6, oferta: "-50% Navidad", f: "llave", c: C("#f0c93a", "#fff0a0", "#a8860f"), v: ["1 llave de la Crate OP", "Equipo Tier 12 a Tier 15", "Monedas Mega Comprimidas: 1, 2 o 4"] },
     { id: 7849697, n: "Llave Mega", p: 3.9, antes: 7.8, oferta: "-50% Navidad", f: "llave", c: C("#a557f2", "#d4a8ff", "#6a2cab"), v: ["1 llave de la Crate Mega", "Equipo Tier 14 a Tier 16", "8 o 16 Monedas Mega Comprimidas, o 2 Monedas End Mega Comprimidas"] },
@@ -465,7 +473,7 @@ function inicio() {
   marcar("");
 }
 function categoria(id) {
-  const cat = CATS.find(c => c.id === id);
+  const cat = CATS.find(c => c.id === id && !c.oculta);
   if (!cat) return inicio();
   $("#vista").innerHTML = `<h1><small>${cat.modo === "general" ? "Para toda la red" : "Modalidad " + nomModo(cat.modo)}</small>${cat.nombre}${cat.modo !== "general" ? " " + nomModo(cat.modo) : ""}</h1><div class="parrafos" style="text-align:left;margin-top:8px"><p>${cat.txt}</p></div>
     <div class="grid">${cat.items.map(tarjeta).join("")}</div>`;
@@ -475,11 +483,11 @@ function marcar(id) {
   const enlace = c => `<a href="#${c.id}" class="${c.id === id ? "on" : ""}">${c.nombre}<span>${c.items.length}</span></a>`;
   let h = `<a href="#" class="${id ? "" : "on"}">Inicio</a>`;
   for (const m of MODOS) {
-    const cs = CATS.filter(c => c.modo === m.id);
+    const cs = CATS.filter(c => c.modo === m.id && !c.oculta);
     if (m.activo && cs.length) h += `<div class="grupo">${m.n}</div>` + cs.map(enlace).join("");
     else h += `<div class="pronto">Nuevas modalidades<em>Pronto</em></div>`;
   }
-  const gen = CATS.filter(c => c.modo === "general");
+  const gen = CATS.filter(c => c.modo === "general" && !c.oculta);
   if (gen.length) h += `<div class="grupo">Toda la red</div>` + gen.map(enlace).join("");
   $("#cats").innerHTML = h;
 }
@@ -497,6 +505,7 @@ $("#ir-cats").onclick = () => { if (location.hash && location.hash !== "#") loca
 fetch(`${API}/accounts/${TOKEN}/categories?includePackages=1`).then(r => r.json()).then(j => {
   const v = {}, b = {}; for (const c of j.data || []) for (const p of c.packages || []) { v[p.id] = p.total_price ?? p.base_price; b[p.id] = (+p.base_price || 0) + (+p.discount || 0); }
   let cambio = false;
+  for (const c of CATS) if (c.oculta && c.items.some(it => v[it.id] != null)) { c.oculta = 0; cambio = true; }
   for (const it of todos()) if (v[it.id] != null && +v[it.id] !== it.p) { it.p = +v[it.id]; cambio = true; }
   for (const it of todos()) if (b[it.id] != null) { const a = +b[it.id] > it.p ? +b[it.id] : 0; if ((it.antes || 0) !== a) { it.antes = a; cambio = true; } }
   if (cambio && location.hash !== "#gracias") { ruta(); pintarCarro(); }
