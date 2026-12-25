@@ -361,6 +361,9 @@ const DIB = {
   esmeralda: ["................",".....######.....","....#cccaab#....","...#ccabbbbd#...","..#cabbbbbbbd#..",".#cabbbbbbbbbd#.",".#abbbbbbbbbbd#.",".#abbbbbbbbbdd#.",".#abbbbbbbbbdd#.","..#bbbbbbbbdd#..","...#bbbbbbdd#...","....#bbbbdd#....",".....#bddd#.....","......####......","................","................"],
   pico: ["................","....#######.....","...#aaaaaab#....","....####bbbd#...",".......#gbbbd#..","......#gh#bbd#..",".....#gh#.#bd#..","....#gh#..#bd#..","...#gh#...#bd#..","..#gh#.....#d#..",".#gh#......##...","#gh#............","#h#.............",".#..............","................","................"],
   peto: ["................","..###......###..",".#aab#....#baa#.","#aabbb####bbbaa#","#abbbbbbbbbbbba#","#abbbbbbbbbbbbd#",".##bbbbbbbbbb##.","..#bbbbccbbbb#..","..#bbbbbbbbbb#..","..#bbbbbbbbbb#..","..#bbbbbbbbbb#..","..#dbbbbbbbbd#..","..############..","................","................","................"],
+  espada: ["................",".............###","............#ca#","...........#cab#","..........#cab#.",".........#cab#..","........#cab#...",".......#cab#....","..##..#cab#.....","..#d##cab#......","...#ddab#.......","....#dd#........","...#hg#d#.......","..#hg#.##.......",".#hg#...........",".##............."],
+  casco: ["................","................","....########....","...#aaaaaaab#...","..#acbbbbbbbd#..","..#abbbbbbbbd#..","..#abbbbbbbbd#..","..#bbd####bdd#..","..#bd#....#dd#..","..#bd#....#dd#..","..####....####..","................","................","................","................","................"],
+  moneda: ["................","................",".....######.....","...##aaaaaa##...","..#aabbbbbbaa#..",".#abbbddddbbbd#.",".#abbdbbbbcbbd#.",".#abbdbbbbdbbd#.",".#abbdbbbbdbbd#.",".#abbbddddbbbd#.","..#abbbbbbbbd#..","...##dddddd##...",".....######.....","................","................","................"],
 };
 function pix(forma, c) {
   const col = { "#": "#15121a", a: c.claro, b: c.base, c: "#ffffff", d: c.oscuro, e: "#3fdcff", f: "#e5484d", g: "#a0703c", h: "#6b4423" };
@@ -396,6 +399,18 @@ const CATS = [
   { id: "kits", modo: "fullpvp", nombre: "Kits", txt: "Kit completo de un tier: armadura, espada, hacha y pico. Te llega al entrar a FullPvP. Puedes comprar varios.", items: [
     { id: 7849699, n: "Kit Tier 15", p: 14, antes: 41.06, f: "peto", c: C("#4b8fe0", "#9cc6ff", "#24569a"), v: ["Casco, peto, pantalones y botas Tier 15", "Espada, hacha y pico Tier 15"] },
     { id: 7849701, n: "Kit Tier 16", p: 18, antes: 52.76, f: "peto", c: C("#d9475f", "#ff9aab", "#8e2235"), v: ["Casco, peto, pantalones y botas Tier 16", "Espada, hacha y pico Tier 16"] },
+  ]},
+  { id: "objetos", modo: "fullpvp", nombre: "Espadas y Cascos", txt: "Espadas y cascos sueltos de Tier 14, 15 y 16. Te llegan al entrar a FullPvP. Si compras desconectado, te esperan guardados. Puedes comprar varios.", items: [
+    { id: 7907889, n: "Espada Tier 14", p: 2, f: "espada", c: C("#e0a83a", "#ffd98a", "#9a6a12"), v: ["1 Espada Tier 14"] },
+    { id: 7907891, n: "Espada Tier 15", p: 4, f: "espada", c: C("#4b8fe0", "#9cc6ff", "#24569a"), v: ["1 Espada Tier 15"] },
+    { id: 7907892, n: "Espada Tier 16", p: 6, f: "espada", c: C("#d9475f", "#ff9aab", "#8e2235"), v: ["1 Espada Tier 16"] },
+    { id: 7907893, n: "Casco Tier 14", p: 2, f: "casco", c: C("#e0a83a", "#ffd98a", "#9a6a12"), v: ["1 Casco Tier 14 (cabeza de piglin)"] },
+    { id: 7907895, n: "Casco Tier 15", p: 4, f: "casco", c: C("#4b8fe0", "#9cc6ff", "#24569a"), v: ["1 Casco Tier 15 (cabeza de dragón)"] },
+    { id: 7907896, n: "Casco Tier 16", p: 6, f: "casco", c: C("#d9475f", "#ff9aab", "#8e2235"), v: ["1 Casco Tier 16"] },
+  ]},
+  { id: "monedas", modo: "fullpvp", nombre: "Monedas", txt: "Monedas comprimidas para las tiendas de FullPvP. Te llegan al entrar a FullPvP. Si compras desconectado, te esperan hasta que entres. Puedes comprar varias.", items: [
+    { id: 7907899, n: "32 Monedas Mega", p: 8, f: "moneda", c: C("#e8a93a", "#ffd77a", "#9a6512"), v: ["32 Monedas Mega Comprimidas (del spawn)", "Para las tiendas del spawn"] },
+    { id: 7907900, n: "Moneda Mega End", p: 1, f: "moneda", c: C("#b06ae0", "#e2b8ff", "#6d3399"), v: ["1 Moneda End Mega Comprimida", "Para las tiendas del End", "Elige cuántas quieres en el carrito"] },
   ]},
   { id: "unban", modo: "general", nombre: "Unban", txt: "¿Te banearon? Con el unban se quita tu baneo y puedes volver a jugar.", items: [
     { id: 7850009, uno: 1, n: "Unban", p: 13, f: "candado", c: C("#d9474b", "#ff9a8f", "#8e1f22"), v: ["Quita tu baneo (normal o temporal)", "Se aplica solo en unos segundos", "No sirve para baneos por estafa, contracargos o por dañar el servidor", "Si te vuelven a banear, hay que comprarlo otra vez"] },
